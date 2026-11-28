@@ -1,0 +1,9 @@
+torch>=2.6
+transformers>=5,<6
+accelerate
+sentencepiece
+psutil
+numpy
+scikit-learn
+safetensors
+requests

@@ -1,0 +1,3 @@
+# The data pipeline needs only requests plus the Python standard library.
+# Already installed in the existing .venv through the app dependencies.
+requests==2.34.2

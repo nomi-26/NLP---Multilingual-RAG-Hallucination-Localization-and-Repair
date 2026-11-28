@@ -1,0 +1,10 @@
+fastapi
+uvicorn
+numpy
+chromadb
+sentence-transformers
+pypdf
+python-multipart
+python-dotenv
+requests
+psutil
