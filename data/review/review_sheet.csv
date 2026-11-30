@@ -1,0 +1,401 @@
+﻿id,source_id,split,evidence_language,claim_language,case_type,origin,translated,evidence,claim,proposed_verdict,highlighted_text,proposed_correction,reviewer_decision,reviewed_verdict,reviewed_spans_json,reviewed_correction,reviewer_id,independent_review,notes
+candidate-001,14292,validation,kn,en,correct_claim,machine_authored_claim,True,ಹೇವರ್ಡ್ ಬಚ್ಚರ್ ಶಾಪ್ ದೂರವಾಣಿ ಸಂಖ್ಯೆ (510) 889-8690.,The Hayward Butcher Shop phone number is (510) 889-8690.,supported,,,accept,,,,claude-ai-review,False,
+candidate-002,14292,validation,kn,en,wrong_number,synthetic_mutation,True,ಹೇವರ್ಡ್ ಬಚ್ಚರ್ ಶಾಪ್ ದೂರವಾಣಿ ಸಂಖ್ಯೆ (510) 889-8690.,The Hayward Butcher Shop phone number is (510) 889-0000.,contradicted,(510) 889-0000,The Hayward Butcher Shop phone number is (510) 889-8690.,accept,,,,claude-ai-review,False,
+candidate-003,14292,validation,kn,en,negation,synthetic_mutation,True,ಹೇವರ್ಡ್ ಬಚ್ಚರ್ ಶಾಪ್ ದೂರವಾಣಿ ಸಂಖ್ಯೆ (510) 889-8690.,It is not true that the Hayward Butcher Shop phone number is (510) 889-8690.,contradicted,It is not true that the Hayward Butcher Shop phone number is (510) 889-8690.,The Hayward Butcher Shop phone number is (510) 889-8690.,accept,,,,claude-ai-review,False,Negation span covers the whole claim (accepted as proposed; a narrower span would be just the negation phrase).
+candidate-004,14292,validation,kn,en,unsupported_addition,synthetic_mutation,True,ಹೇವರ್ಡ್ ಬಚ್ಚರ್ ಶಾಪ್ ದೂರವಾಣಿ ಸಂಖ್ಯೆ (510) 889-8690.,The Hayward Butcher Shop phone number is (510) 889-8690. The service costs 999 rupees.,insufficient,The service costs 999 rupees.,,accept,,,,claude-ai-review,False,
+candidate-005,14292,validation,en,kn,correct_claim,machine_authored_claim,True,"passage 1:Butcher Shop - Hayward 826 B Street, Hayward CA 94541 Phone Number: (510) 889-8690
+
+passage 2:Butcher Shop - Lakefield 212 Main Street, Lakefield MN 56150 Phone Number: (507) 662-6281
+
+passage 3:Some More Phone Numbers Related To The Butcher Shop The Local Butcher Shop phone number : (510) 845-6328 Boones Butcher Shop phone number : (502) 348-3668 Ye Ole Butcher Shop phone number : (972) 423-1848 J Ms Butcher Shop phone number : (865) 483-9228
+
+",ಹೇವರ್ಡ್ ಬಚ್ಚರ್ ಶಾಪ್ ದೂರವಾಣಿ ಸಂಖ್ಯೆ (510) 889-8690.,supported,,,accept,,,,claude-ai-review,False,
+candidate-006,14292,validation,en,kn,wrong_number,synthetic_mutation,True,"passage 1:Butcher Shop - Hayward 826 B Street, Hayward CA 94541 Phone Number: (510) 889-8690
+
+passage 2:Butcher Shop - Lakefield 212 Main Street, Lakefield MN 56150 Phone Number: (507) 662-6281
+
+passage 3:Some More Phone Numbers Related To The Butcher Shop The Local Butcher Shop phone number : (510) 845-6328 Boones Butcher Shop phone number : (502) 348-3668 Ye Ole Butcher Shop phone number : (972) 423-1848 J Ms Butcher Shop phone number : (865) 483-9228
+
+",ಹೇವರ್ಡ್ ಬಚ್ಚರ್ ಶಾಪ್ ದೂರವಾಣಿ ಸಂಖ್ಯೆ (510) 889-0000.,contradicted,(510) 889-0000,ಹೇವರ್ಡ್ ಬಚ್ಚರ್ ಶಾಪ್ ದೂರವಾಣಿ ಸಂಖ್ಯೆ (510) 889-8690.,accept,,,,claude-ai-review,False,
+candidate-007,14292,validation,en,kn,negation,synthetic_mutation,True,"passage 1:Butcher Shop - Hayward 826 B Street, Hayward CA 94541 Phone Number: (510) 889-8690
+
+passage 2:Butcher Shop - Lakefield 212 Main Street, Lakefield MN 56150 Phone Number: (507) 662-6281
+
+passage 3:Some More Phone Numbers Related To The Butcher Shop The Local Butcher Shop phone number : (510) 845-6328 Boones Butcher Shop phone number : (502) 348-3668 Ye Ole Butcher Shop phone number : (972) 423-1848 J Ms Butcher Shop phone number : (865) 483-9228
+
+",ಹೇವರ್ಡ್ ಬಚ್ಚರ್ ಶಾಪ್ ದೂರವಾಣಿ ಸಂಖ್ಯೆ (510) 889-8690. ಇದು ನಿಜವಲ್ಲ.,contradicted,ಹೇವರ್ಡ್ ಬಚ್ಚರ್ ಶಾಪ್ ದೂರವಾಣಿ ಸಂಖ್ಯೆ (510) 889-8690. ಇದು ನಿಜವಲ್ಲ.,ಹೇವರ್ಡ್ ಬಚ್ಚರ್ ಶಾಪ್ ದೂರವಾಣಿ ಸಂಖ್ಯೆ (510) 889-8690.,accept,,,,claude-ai-review,False,
+candidate-008,14292,validation,en,kn,unsupported_addition,synthetic_mutation,True,"passage 1:Butcher Shop - Hayward 826 B Street, Hayward CA 94541 Phone Number: (510) 889-8690
+
+passage 2:Butcher Shop - Lakefield 212 Main Street, Lakefield MN 56150 Phone Number: (507) 662-6281
+
+passage 3:Some More Phone Numbers Related To The Butcher Shop The Local Butcher Shop phone number : (510) 845-6328 Boones Butcher Shop phone number : (502) 348-3668 Ye Ole Butcher Shop phone number : (972) 423-1848 J Ms Butcher Shop phone number : (865) 483-9228
+
+",ಹೇವರ್ಡ್ ಬಚ್ಚರ್ ಶಾಪ್ ದೂರವಾಣಿ ಸಂಖ್ಯೆ (510) 889-8690. ಈ ಸೇವೆಗೆ 999 ರೂಪಾಯಿ ವೆಚ್ಚವಾಗುತ್ತದೆ.,insufficient,ಈ ಸೇವೆಗೆ 999 ರೂಪಾಯಿ ವೆಚ್ಚವಾಗುತ್ತದೆ.,,accept,,,,claude-ai-review,False,
+candidate-009,14292,validation,en,en,real_rag_draft,real_rag_draft,False,"passage 1:Butcher Shop - Hayward 826 B Street, Hayward CA 94541 Phone Number: (510) 889-8690
+
+passage 2:Butcher Shop - Lakefield 212 Main Street, Lakefield MN 56150 Phone Number: (507) 662-6281
+
+passage 3:Some More Phone Numbers Related To The Butcher Shop The Local Butcher Shop phone number : (510) 845-6328 Boones Butcher Shop phone number : (502) 348-3668 Ye Ole Butcher Shop phone number : (972) 423-1848 J Ms Butcher Shop phone number : (865) 483-9228
+
+",The phone numbers for several butcher shops are mentioned in the passages.,supported,,,accept,,,,claude-ai-review,False,
+candidate-010,14292,validation,kn,en,real_rag_draft,real_rag_draft,True,ಹೇವರ್ಡ್ ಬಚ್ಚರ್ ಶಾಪ್ ದೂರವಾಣಿ ಸಂಖ್ಯೆ (510) 889-8690.,The phone numbers for several butcher shops are mentioned in the passages.,supported,,,edit,insufficient,"[{""start"":22,""end"":43,""text"":""several butcher shops""}]",,claude-ai-review,False,"Evidence is the shortened Kannada fact: only the Hayward shop number. ""Several butcher shops ... in the passages"" is not established."
+candidate-011,12251,test,kn,en,correct_claim,machine_authored_claim,True,ಯೂರೋಜೋನ್ ಬಿಕ್ಕಟ್ಟು 2011ರಲ್ಲಿ ವ್ಯಾಪಕವಾಗಿ ಬಳಸಲಾದ ಪದವಾಗಿತ್ತು.,Eurozone crisis was a widely used term in 2011.,supported,,,accept,,,,claude-ai-review,False,
+candidate-012,12251,test,kn,en,wrong_date,synthetic_mutation,True,ಯೂರೋಜೋನ್ ಬಿಕ್ಕಟ್ಟು 2011ರಲ್ಲಿ ವ್ಯಾಪಕವಾಗಿ ಬಳಸಲಾದ ಪದವಾಗಿತ್ತು.,Eurozone crisis was a widely used term in 2001.,contradicted,2001,Eurozone crisis was a widely used term in 2011.,accept,,,,claude-ai-review,False,"Borderline: evidence gives 2011 as the year of usage; 2001 treated as conflicting. Reviewed by AI, please double-check."
+candidate-013,12251,test,kn,en,negation,synthetic_mutation,True,ಯೂರೋಜೋನ್ ಬಿಕ್ಕಟ್ಟು 2011ರಲ್ಲಿ ವ್ಯಾಪಕವಾಗಿ ಬಳಸಲಾದ ಪದವಾಗಿತ್ತು.,It is not true that eurozone crisis was a widely used term in 2011.,contradicted,It is not true that eurozone crisis was a widely used term in 2011.,Eurozone crisis was a widely used term in 2011.,accept,,,,claude-ai-review,False,
+candidate-014,12251,test,kn,en,unsupported_addition,synthetic_mutation,True,ಯೂರೋಜೋನ್ ಬಿಕ್ಕಟ್ಟು 2011ರಲ್ಲಿ ವ್ಯಾಪಕವಾಗಿ ಬಳಸಲಾದ ಪದವಾಗಿತ್ತು.,Eurozone crisis was a widely used term in 2011. The service costs 999 rupees.,insufficient,The service costs 999 rupees.,,accept,,,,claude-ai-review,False,
+candidate-015,12251,test,en,kn,correct_claim,machine_authored_claim,True,"passage 1:The Euro crisis may seem a bit baffling to some but actually the Euro crisis is no different from the debt crisis being faced by millions of people today.
+
+passage 2:Eurozone crisis was one of the most used terms through 2011, but few really comprehended what the debt crisis was all about. So here is a simple Q&A to cut through the jargon.
+
+passage 3:Also known as Eurozone debt crisis or Eurozone sovereign debt crisis, the term indicates the financial woes caused due to overspending by some European countries.
+
+",ಯೂರೋಜೋನ್ ಬಿಕ್ಕಟ್ಟು 2011ರಲ್ಲಿ ವ್ಯಾಪಕವಾಗಿ ಬಳಸಲಾದ ಪದವಾಗಿತ್ತು.,supported,,,accept,,,,claude-ai-review,False,
+candidate-016,12251,test,en,kn,wrong_date,synthetic_mutation,True,"passage 1:The Euro crisis may seem a bit baffling to some but actually the Euro crisis is no different from the debt crisis being faced by millions of people today.
+
+passage 2:Eurozone crisis was one of the most used terms through 2011, but few really comprehended what the debt crisis was all about. So here is a simple Q&A to cut through the jargon.
+
+passage 3:Also known as Eurozone debt crisis or Eurozone sovereign debt crisis, the term indicates the financial woes caused due to overspending by some European countries.
+
+",ಯೂರೋಜೋನ್ ಬಿಕ್ಕಟ್ಟು 2001ರಲ್ಲಿ ವ್ಯಾಪಕವಾಗಿ ಬಳಸಲಾದ ಪದವಾಗಿತ್ತು.,contradicted,2001,ಯೂರೋಜೋನ್ ಬಿಕ್ಕಟ್ಟು 2011ರಲ್ಲಿ ವ್ಯಾಪಕವಾಗಿ ಬಳಸಲಾದ ಪದವಾಗಿತ್ತು.,accept,,,,claude-ai-review,False,Borderline: same as candidate-012 (2001 vs 2011).
+candidate-017,12251,test,en,kn,negation,synthetic_mutation,True,"passage 1:The Euro crisis may seem a bit baffling to some but actually the Euro crisis is no different from the debt crisis being faced by millions of people today.
+
+passage 2:Eurozone crisis was one of the most used terms through 2011, but few really comprehended what the debt crisis was all about. So here is a simple Q&A to cut through the jargon.
+
+passage 3:Also known as Eurozone debt crisis or Eurozone sovereign debt crisis, the term indicates the financial woes caused due to overspending by some European countries.
+
+",ಯೂರೋಜೋನ್ ಬಿಕ್ಕಟ್ಟು 2011ರಲ್ಲಿ ವ್ಯಾಪಕವಾಗಿ ಬಳಸಲಾದ ಪದವಾಗಿತ್ತು. ಇದು ನಿಜವಲ್ಲ.,contradicted,ಯೂರೋಜೋನ್ ಬಿಕ್ಕಟ್ಟು 2011ರಲ್ಲಿ ವ್ಯಾಪಕವಾಗಿ ಬಳಸಲಾದ ಪದವಾಗಿತ್ತು. ಇದು ನಿಜವಲ್ಲ.,ಯೂರೋಜೋನ್ ಬಿಕ್ಕಟ್ಟು 2011ರಲ್ಲಿ ವ್ಯಾಪಕವಾಗಿ ಬಳಸಲಾದ ಪದವಾಗಿತ್ತು.,accept,,,,claude-ai-review,False,
+candidate-018,12251,test,en,kn,unsupported_addition,synthetic_mutation,True,"passage 1:The Euro crisis may seem a bit baffling to some but actually the Euro crisis is no different from the debt crisis being faced by millions of people today.
+
+passage 2:Eurozone crisis was one of the most used terms through 2011, but few really comprehended what the debt crisis was all about. So here is a simple Q&A to cut through the jargon.
+
+passage 3:Also known as Eurozone debt crisis or Eurozone sovereign debt crisis, the term indicates the financial woes caused due to overspending by some European countries.
+
+",ಯೂರೋಜೋನ್ ಬಿಕ್ಕಟ್ಟು 2011ರಲ್ಲಿ ವ್ಯಾಪಕವಾಗಿ ಬಳಸಲಾದ ಪದವಾಗಿತ್ತು. ಈ ಸೇವೆಗೆ 999 ರೂಪಾಯಿ ವೆಚ್ಚವಾಗುತ್ತದೆ.,insufficient,ಈ ಸೇವೆಗೆ 999 ರೂಪಾಯಿ ವೆಚ್ಚವಾಗುತ್ತದೆ.,,accept,,,,claude-ai-review,False,
+candidate-019,12251,test,en,en,real_rag_draft,real_rag_draft,False,"passage 1:The Euro crisis may seem a bit baffling to some but actually the Euro crisis is no different from the debt crisis being faced by millions of people today.
+
+passage 2:Eurozone crisis was one of the most used terms through 2011, but few really comprehended what the debt crisis was all about. So here is a simple Q&A to cut through the jargon.
+
+passage 3:Also known as Eurozone debt crisis or Eurozone sovereign debt crisis, the term indicates the financial woes caused due to overspending by some European countries.
+
+","The Eurozone crisis, also known as the Eurozone debt crisis or Eurozone sovereign debt crisis, is a financial situation caused by some European countries overspending, leading to significant debt.",supported,,,accept,,,,claude-ai-review,False,
+candidate-020,12251,test,kn,en,real_rag_draft,real_rag_draft,True,ಯೂರೋಜೋನ್ ಬಿಕ್ಕಟ್ಟು 2011ರಲ್ಲಿ ವ್ಯಾಪಕವಾಗಿ ಬಳಸಲಾದ ಪದವಾಗಿತ್ತು.,"The Eurozone crisis, also known as the Eurozone debt crisis or Eurozone sovereign debt crisis, is a financial situation caused by some European countries overspending, leading to significant debt.",supported,,,edit,insufficient,"[{""start"":0,""end"":196,""text"":""The Eurozone crisis, also known as the Eurozone debt crisis or Eurozone sovereign debt crisis, is a financial situation caused by some European countries overspending, leading to significant debt.""}]",,claude-ai-review,False,Evidence is the shortened Kannada fact (term widely used in 2011). The definition/overspending claim is not in this evidence.
+candidate-021,15114,train,kn,en,correct_claim,machine_authored_claim,True,ನೈಟ್ಸ್ ಇನ್ ಕಿಸಿಮ್ಮಿ ಅಗ್ಗದ ಫ್ಲೋರಿಡಾ ಹೋಟೆಲ್‌ಗಳ ಪಟ್ಟಿಯಲ್ಲಿದೆ.,Knights Inn Kissimmee is listed among cheap Florida hotels.,supported,,,accept,,,,claude-ai-review,False,
+candidate-022,15114,train,kn,en,wrong_name,synthetic_mutation,True,ನೈಟ್ಸ್ ಇನ್ ಕಿಸಿಮ್ಮಿ ಅಗ್ಗದ ಫ್ಲೋರಿಡಾ ಹೋಟೆಲ್‌ಗಳ ಪಟ್ಟಿಯಲ್ಲಿದೆ.,Knights Inn Kissimmee is listed among cheap Alaska hotels.,contradicted,Alaska,Knights Inn Kissimmee is listed among cheap Florida hotels.,accept,,,,claude-ai-review,False,
+candidate-023,15114,train,kn,en,negation,synthetic_mutation,True,ನೈಟ್ಸ್ ಇನ್ ಕಿಸಿಮ್ಮಿ ಅಗ್ಗದ ಫ್ಲೋರಿಡಾ ಹೋಟೆಲ್‌ಗಳ ಪಟ್ಟಿಯಲ್ಲಿದೆ.,It is not true that knights Inn Kissimmee is listed among cheap Florida hotels.,contradicted,It is not true that knights Inn Kissimmee is listed among cheap Florida hotels.,Knights Inn Kissimmee is listed among cheap Florida hotels.,accept,,,,claude-ai-review,False,
+candidate-024,15114,train,kn,en,unsupported_addition,synthetic_mutation,True,ನೈಟ್ಸ್ ಇನ್ ಕಿಸಿಮ್ಮಿ ಅಗ್ಗದ ಫ್ಲೋರಿಡಾ ಹೋಟೆಲ್‌ಗಳ ಪಟ್ಟಿಯಲ್ಲಿದೆ.,Knights Inn Kissimmee is listed among cheap Florida hotels. The service costs 999 rupees.,insufficient,The service costs 999 rupees.,,accept,,,,claude-ai-review,False,
+candidate-025,15114,train,en,kn,correct_claim,machine_authored_claim,True,"passage 1:Cheap Las Vegas Hotels. 1  Stratosphere Casino Hotel and Tower. 2  Excalibur Hotel and Casino. 3  Monte Carlo Resort and Casino.  Circus Circus Hotel and 1  Casino. Luxor Hotel and Casino.
+
+passage 2:Cheap Florida Hotels. 1  Knights Inn Kissimmee. 2  Ramada Orlando Downtown. 3  Howard Johnson Enchanted Land Hotel Kissimmee FL.  Econo Lodge 1  Kissimmee. Ramada Gateway Hotel.
+
+passage 3:Cheap New Jersey Hotels. 1  Trump Taj Mahal Hotel. 2  Resorts Atlantic City. 3  Caesars Atlantic City.  Harrah's Resort Atlantic 1  City. Bally's Atlantic City.  Red Carpet Inn and Suites Atlantic City.
+
+",ನೈಟ್ಸ್ ಇನ್ ಕಿಸಿಮ್ಮಿ ಅಗ್ಗದ ಫ್ಲೋರಿಡಾ ಹೋಟೆಲ್‌ಗಳ ಪಟ್ಟಿಯಲ್ಲಿದೆ.,supported,,,accept,,,,claude-ai-review,False,
+candidate-026,15114,train,en,kn,wrong_name,synthetic_mutation,True,"passage 1:Cheap Las Vegas Hotels. 1  Stratosphere Casino Hotel and Tower. 2  Excalibur Hotel and Casino. 3  Monte Carlo Resort and Casino.  Circus Circus Hotel and 1  Casino. Luxor Hotel and Casino.
+
+passage 2:Cheap Florida Hotels. 1  Knights Inn Kissimmee. 2  Ramada Orlando Downtown. 3  Howard Johnson Enchanted Land Hotel Kissimmee FL.  Econo Lodge 1  Kissimmee. Ramada Gateway Hotel.
+
+passage 3:Cheap New Jersey Hotels. 1  Trump Taj Mahal Hotel. 2  Resorts Atlantic City. 3  Caesars Atlantic City.  Harrah's Resort Atlantic 1  City. Bally's Atlantic City.  Red Carpet Inn and Suites Atlantic City.
+
+",ನೈಟ್ಸ್ ಇನ್ ಕಿಸಿಮ್ಮಿ ಅಗ್ಗದ ಅಲಾಸ್ಕಾ ಹೋಟೆಲ್‌ಗಳ ಪಟ್ಟಿಯಲ್ಲಿದೆ.,contradicted,ಅಲಾಸ್ಕಾ,ನೈಟ್ಸ್ ಇನ್ ಕಿಸಿಮ್ಮಿ ಅಗ್ಗದ ಫ್ಲೋರಿಡಾ ಹೋಟೆಲ್‌ಗಳ ಪಟ್ಟಿಯಲ್ಲಿದೆ.,accept,,,,claude-ai-review,False,
+candidate-027,15114,train,en,kn,negation,synthetic_mutation,True,"passage 1:Cheap Las Vegas Hotels. 1  Stratosphere Casino Hotel and Tower. 2  Excalibur Hotel and Casino. 3  Monte Carlo Resort and Casino.  Circus Circus Hotel and 1  Casino. Luxor Hotel and Casino.
+
+passage 2:Cheap Florida Hotels. 1  Knights Inn Kissimmee. 2  Ramada Orlando Downtown. 3  Howard Johnson Enchanted Land Hotel Kissimmee FL.  Econo Lodge 1  Kissimmee. Ramada Gateway Hotel.
+
+passage 3:Cheap New Jersey Hotels. 1  Trump Taj Mahal Hotel. 2  Resorts Atlantic City. 3  Caesars Atlantic City.  Harrah's Resort Atlantic 1  City. Bally's Atlantic City.  Red Carpet Inn and Suites Atlantic City.
+
+",ನೈಟ್ಸ್ ಇನ್ ಕಿಸಿಮ್ಮಿ ಅಗ್ಗದ ಫ್ಲೋರಿಡಾ ಹೋಟೆಲ್‌ಗಳ ಪಟ್ಟಿಯಲ್ಲಿದೆ. ಇದು ನಿಜವಲ್ಲ.,contradicted,ನೈಟ್ಸ್ ಇನ್ ಕಿಸಿಮ್ಮಿ ಅಗ್ಗದ ಫ್ಲೋರಿಡಾ ಹೋಟೆಲ್‌ಗಳ ಪಟ್ಟಿಯಲ್ಲಿದೆ. ಇದು ನಿಜವಲ್ಲ.,ನೈಟ್ಸ್ ಇನ್ ಕಿಸಿಮ್ಮಿ ಅಗ್ಗದ ಫ್ಲೋರಿಡಾ ಹೋಟೆಲ್‌ಗಳ ಪಟ್ಟಿಯಲ್ಲಿದೆ.,accept,,,,claude-ai-review,False,
+candidate-028,15114,train,en,kn,unsupported_addition,synthetic_mutation,True,"passage 1:Cheap Las Vegas Hotels. 1  Stratosphere Casino Hotel and Tower. 2  Excalibur Hotel and Casino. 3  Monte Carlo Resort and Casino.  Circus Circus Hotel and 1  Casino. Luxor Hotel and Casino.
+
+passage 2:Cheap Florida Hotels. 1  Knights Inn Kissimmee. 2  Ramada Orlando Downtown. 3  Howard Johnson Enchanted Land Hotel Kissimmee FL.  Econo Lodge 1  Kissimmee. Ramada Gateway Hotel.
+
+passage 3:Cheap New Jersey Hotels. 1  Trump Taj Mahal Hotel. 2  Resorts Atlantic City. 3  Caesars Atlantic City.  Harrah's Resort Atlantic 1  City. Bally's Atlantic City.  Red Carpet Inn and Suites Atlantic City.
+
+",ನೈಟ್ಸ್ ಇನ್ ಕಿಸಿಮ್ಮಿ ಅಗ್ಗದ ಫ್ಲೋರಿಡಾ ಹೋಟೆಲ್‌ಗಳ ಪಟ್ಟಿಯಲ್ಲಿದೆ. ಈ ಸೇವೆಗೆ 999 ರೂಪಾಯಿ ವೆಚ್ಚವಾಗುತ್ತದೆ.,insufficient,ಈ ಸೇವೆಗೆ 999 ರೂಪಾಯಿ ವೆಚ್ಚವಾಗುತ್ತದೆ.,,accept,,,,claude-ai-review,False,
+candidate-029,15114,train,en,en,real_rag_draft,real_rag_draft,False,"passage 1:Cheap Las Vegas Hotels. 1  Stratosphere Casino Hotel and Tower. 2  Excalibur Hotel and Casino. 3  Monte Carlo Resort and Casino.  Circus Circus Hotel and 1  Casino. Luxor Hotel and Casino.
+
+passage 2:Cheap Florida Hotels. 1  Knights Inn Kissimmee. 2  Ramada Orlando Downtown. 3  Howard Johnson Enchanted Land Hotel Kissimmee FL.  Econo Lodge 1  Kissimmee. Ramada Gateway Hotel.
+
+passage 3:Cheap New Jersey Hotels. 1  Trump Taj Mahal Hotel. 2  Resorts Atlantic City. 3  Caesars Atlantic City.  Harrah's Resort Atlantic 1  City. Bally's Atlantic City.  Red Carpet Inn and Suites Atlantic City.
+
+",The passages provide several options for cheap hotels in various locations.,supported,,,accept,,,,claude-ai-review,False,
+candidate-030,15114,train,kn,en,real_rag_draft,real_rag_draft,True,ನೈಟ್ಸ್ ಇನ್ ಕಿಸಿಮ್ಮಿ ಅಗ್ಗದ ಫ್ಲೋರಿಡಾ ಹೋಟೆಲ್‌ಗಳ ಪಟ್ಟಿಯಲ್ಲಿದೆ.,The passages provide several options for cheap hotels in various locations.,supported,,,edit,insufficient,"[{""start"":21,""end"":74,""text"":""several options for cheap hotels in various locations""}]",,claude-ai-review,False,"Evidence is the shortened Kannada fact: only Knights Inn Kissimmee under Florida. ""Several options ... various locations"" is not established."
+candidate-031,12277,test,kn,en,correct_claim,machine_authored_claim,True,ಕಂಪ್ಯೂಟರ್ ಮರುಪ್ರಾರಂಭಿಸಲು Finish ಕ್ಲಿಕ್ ಮಾಡಿ.,Click Finish to restart the computer.,supported,,,accept,,,,claude-ai-review,False,
+candidate-032,12277,test,kn,en,wrong_name,synthetic_mutation,True,ಕಂಪ್ಯೂಟರ್ ಮರುಪ್ರಾರಂಭಿಸಲು Finish ಕ್ಲಿಕ್ ಮಾಡಿ.,Click Cancel to restart the computer.,contradicted,Cancel,Click Finish to restart the computer.,accept,,,,claude-ai-review,False,
+candidate-033,12277,test,kn,en,negation,synthetic_mutation,True,ಕಂಪ್ಯೂಟರ್ ಮರುಪ್ರಾರಂಭಿಸಲು Finish ಕ್ಲಿಕ್ ಮಾಡಿ.,It is not true that click Finish to restart the computer.,contradicted,It is not true that click Finish to restart the computer.,Click Finish to restart the computer.,accept,,,,claude-ai-review,False,
+candidate-034,12277,test,kn,en,unsupported_addition,synthetic_mutation,True,ಕಂಪ್ಯೂಟರ್ ಮರುಪ್ರಾರಂಭಿಸಲು Finish ಕ್ಲಿಕ್ ಮಾಡಿ.,Click Finish to restart the computer. The service costs 999 rupees.,insufficient,The service costs 999 rupees.,,accept,,,,claude-ai-review,False,
+candidate-035,12277,test,en,kn,correct_claim,machine_authored_claim,True,"passage 1:Click Dell Factory Image Restore, then click Next.. Click Yes, Reformat Hard Drive and Restore System Software to Factory Condition, then Next to wipe the hard drive and restore the OS. Step 6. Click Finish to restart the computer.
+
+passage 2:Step 5. Click the Yes, reformat hard drive and restore system software to factory condition option and click Next to wipe the hard drive on your Dell laptop. Click Finish once the restoration is complete to restart your computer.
+
+passage 3:Step 5. Click the Yes, reformat hard drive and restore system software to factory condition option and click Next to wipe the hard drive on your Dell laptop.
+
+",ಕಂಪ್ಯೂಟರ್ ಮರುಪ್ರಾರಂಭಿಸಲು Finish ಕ್ಲಿಕ್ ಮಾಡಿ.,supported,,,accept,,,,claude-ai-review,False,
+candidate-036,12277,test,en,kn,wrong_name,synthetic_mutation,True,"passage 1:Click Dell Factory Image Restore, then click Next.. Click Yes, Reformat Hard Drive and Restore System Software to Factory Condition, then Next to wipe the hard drive and restore the OS. Step 6. Click Finish to restart the computer.
+
+passage 2:Step 5. Click the Yes, reformat hard drive and restore system software to factory condition option and click Next to wipe the hard drive on your Dell laptop. Click Finish once the restoration is complete to restart your computer.
+
+passage 3:Step 5. Click the Yes, reformat hard drive and restore system software to factory condition option and click Next to wipe the hard drive on your Dell laptop.
+
+",ಕಂಪ್ಯೂಟರ್ ಮರುಪ್ರಾರಂಭಿಸಲು Cancel ಕ್ಲಿಕ್ ಮಾಡಿ.,contradicted,Cancel,ಕಂಪ್ಯೂಟರ್ ಮರುಪ್ರಾರಂಭಿಸಲು Finish ಕ್ಲಿಕ್ ಮಾಡಿ.,accept,,,,claude-ai-review,False,
+candidate-037,12277,test,en,kn,negation,synthetic_mutation,True,"passage 1:Click Dell Factory Image Restore, then click Next.. Click Yes, Reformat Hard Drive and Restore System Software to Factory Condition, then Next to wipe the hard drive and restore the OS. Step 6. Click Finish to restart the computer.
+
+passage 2:Step 5. Click the Yes, reformat hard drive and restore system software to factory condition option and click Next to wipe the hard drive on your Dell laptop. Click Finish once the restoration is complete to restart your computer.
+
+passage 3:Step 5. Click the Yes, reformat hard drive and restore system software to factory condition option and click Next to wipe the hard drive on your Dell laptop.
+
+",ಕಂಪ್ಯೂಟರ್ ಮರುಪ್ರಾರಂಭಿಸಲು Finish ಕ್ಲಿಕ್ ಮಾಡಿ. ಇದು ನಿಜವಲ್ಲ.,contradicted,ಕಂಪ್ಯೂಟರ್ ಮರುಪ್ರಾರಂಭಿಸಲು Finish ಕ್ಲಿಕ್ ಮಾಡಿ. ಇದು ನಿಜವಲ್ಲ.,ಕಂಪ್ಯೂಟರ್ ಮರುಪ್ರಾರಂಭಿಸಲು Finish ಕ್ಲಿಕ್ ಮಾಡಿ.,accept,,,,claude-ai-review,False,
+candidate-038,12277,test,en,kn,unsupported_addition,synthetic_mutation,True,"passage 1:Click Dell Factory Image Restore, then click Next.. Click Yes, Reformat Hard Drive and Restore System Software to Factory Condition, then Next to wipe the hard drive and restore the OS. Step 6. Click Finish to restart the computer.
+
+passage 2:Step 5. Click the Yes, reformat hard drive and restore system software to factory condition option and click Next to wipe the hard drive on your Dell laptop. Click Finish once the restoration is complete to restart your computer.
+
+passage 3:Step 5. Click the Yes, reformat hard drive and restore system software to factory condition option and click Next to wipe the hard drive on your Dell laptop.
+
+",ಕಂಪ್ಯೂಟರ್ ಮರುಪ್ರಾರಂಭಿಸಲು Finish ಕ್ಲಿಕ್ ಮಾಡಿ. ಈ ಸೇವೆಗೆ 999 ರೂಪಾಯಿ ವೆಚ್ಚವಾಗುತ್ತದೆ.,insufficient,ಈ ಸೇವೆಗೆ 999 ರೂಪಾಯಿ ವೆಚ್ಚವಾಗುತ್ತದೆ.,,accept,,,,claude-ai-review,False,
+candidate-039,12277,test,en,en,real_rag_draft,real_rag_draft,False,"passage 1:Click Dell Factory Image Restore, then click Next.. Click Yes, Reformat Hard Drive and Restore System Software to Factory Condition, then Next to wipe the hard drive and restore the OS. Step 6. Click Finish to restart the computer.
+
+passage 2:Step 5. Click the Yes, reformat hard drive and restore system software to factory condition option and click Next to wipe the hard drive on your Dell laptop. Click Finish once the restoration is complete to restart your computer.
+
+passage 3:Step 5. Click the Yes, reformat hard drive and restore system software to factory condition option and click Next to wipe the hard drive on your Dell laptop.
+
+","To wipe a Dell computer clean, initiate the Dell Factory Image Restore.",supported,,,accept,,,,claude-ai-review,False,
+candidate-040,12277,test,kn,en,real_rag_draft,real_rag_draft,True,ಕಂಪ್ಯೂಟರ್ ಮರುಪ್ರಾರಂಭಿಸಲು Finish ಕ್ಲಿಕ್ ಮಾಡಿ.,"To wipe a Dell computer clean, initiate the Dell Factory Image Restore.",supported,,,edit,insufficient,"[{""start"":0,""end"":71,""text"":""To wipe a Dell computer clean, initiate the Dell Factory Image Restore.""}]",,claude-ai-review,False,Evidence is the shortened Kannada fact (click Finish to restart). Claim about initiating Dell Factory Image Restore is not in this evidence.
+candidate-041,12246,validation,kn,en,correct_claim,machine_authored_claim,True,2006ರ ಫೋರ್ಡ್ ಮಸ್ಟಾಂಗ್ ಮುಂಭಾಗದ ಸ್ಪೀಕರ್‌ಗಳ ಗಾತ್ರ 6 x 8 ಎಂದು ನೀಡಲಾಗಿದೆ.,The front speakers listed for a 2006 Ford Mustang are 6 x 8.,supported,,,accept,,,,claude-ai-review,False,
+candidate-042,12246,validation,kn,en,wrong_date,synthetic_mutation,True,2006ರ ಫೋರ್ಡ್ ಮಸ್ಟಾಂಗ್ ಮುಂಭಾಗದ ಸ್ಪೀಕರ್‌ಗಳ ಗಾತ್ರ 6 x 8 ಎಂದು ನೀಡಲಾಗಿದೆ.,The front speakers listed for a 2016 Ford Mustang are 6 x 8.,contradicted,2016,The front speakers listed for a 2006 Ford Mustang are 6 x 8.,edit,insufficient,"[{""start"":32,""end"":36,""text"":""2016""}]",The front speakers listed for a 2006 Ford Mustang are 6 x 8.,claude-ai-review,False,"Judgment call: evidence is about the 2006 Mustang only; it says nothing about a 2016 model, so insufficient rather than contradicted. Correction restores 2006."
+candidate-043,12246,validation,kn,en,negation,synthetic_mutation,True,2006ರ ಫೋರ್ಡ್ ಮಸ್ಟಾಂಗ್ ಮುಂಭಾಗದ ಸ್ಪೀಕರ್‌ಗಳ ಗಾತ್ರ 6 x 8 ಎಂದು ನೀಡಲಾಗಿದೆ.,It is not true that the front speakers listed for a 2006 Ford Mustang are 6 x 8.,contradicted,It is not true that the front speakers listed for a 2006 Ford Mustang are 6 x 8.,The front speakers listed for a 2006 Ford Mustang are 6 x 8.,accept,,,,claude-ai-review,False,
+candidate-044,12246,validation,kn,en,unsupported_addition,synthetic_mutation,True,2006ರ ಫೋರ್ಡ್ ಮಸ್ಟಾಂಗ್ ಮುಂಭಾಗದ ಸ್ಪೀಕರ್‌ಗಳ ಗಾತ್ರ 6 x 8 ಎಂದು ನೀಡಲಾಗಿದೆ.,The front speakers listed for a 2006 Ford Mustang are 6 x 8. The service costs 999 rupees.,insufficient,The service costs 999 rupees.,,accept,,,,claude-ai-review,False,
+candidate-045,12246,validation,en,kn,correct_claim,machine_authored_claim,True,"passage 1:Car speaker fit guide-FORD MUSTANG 2006. According to our database, here are the speakers types that go in your FORD MUSTANG 2006 car, along with their location: 1  Front: 6 x 8. 2  Rear: unable to determine speaker type. 3  Front door: 6 x 8. 4  Back door: 6 x 8. 5  Rear deck: 6 x 8.
+
+passage 2:According to our database, here are the speakers types that go in your FORD MUSTANG 2006 car, along with their location: 1  Front: 6 x 8. 2  Rear: unable to determine speaker type. 3  Front door: 6 x 8. 4  Back door: 6 x 8.
+
+passage 3:According to our database, here are the speakers types that go in your FORD MUSTANG 2006 car, along with their location: 1  Front: 6 x 8. 2  Rear: unable to determine speaker type. 3  Front door: 6 x 8.
+
+",2006ರ ಫೋರ್ಡ್ ಮಸ್ಟಾಂಗ್ ಮುಂಭಾಗದ ಸ್ಪೀಕರ್‌ಗಳ ಗಾತ್ರ 6 x 8 ಎಂದು ನೀಡಲಾಗಿದೆ.,supported,,,accept,,,,claude-ai-review,False,
+candidate-046,12246,validation,en,kn,wrong_date,synthetic_mutation,True,"passage 1:Car speaker fit guide-FORD MUSTANG 2006. According to our database, here are the speakers types that go in your FORD MUSTANG 2006 car, along with their location: 1  Front: 6 x 8. 2  Rear: unable to determine speaker type. 3  Front door: 6 x 8. 4  Back door: 6 x 8. 5  Rear deck: 6 x 8.
+
+passage 2:According to our database, here are the speakers types that go in your FORD MUSTANG 2006 car, along with their location: 1  Front: 6 x 8. 2  Rear: unable to determine speaker type. 3  Front door: 6 x 8. 4  Back door: 6 x 8.
+
+passage 3:According to our database, here are the speakers types that go in your FORD MUSTANG 2006 car, along with their location: 1  Front: 6 x 8. 2  Rear: unable to determine speaker type. 3  Front door: 6 x 8.
+
+",2016ರ ಫೋರ್ಡ್ ಮಸ್ಟಾಂಗ್ ಮುಂಭಾಗದ ಸ್ಪೀಕರ್‌ಗಳ ಗಾತ್ರ 6 x 8 ಎಂದು ನೀಡಲಾಗಿದೆ.,contradicted,2016,2006ರ ಫೋರ್ಡ್ ಮಸ್ಟಾಂಗ್ ಮುಂಭಾಗದ ಸ್ಪೀಕರ್‌ಗಳ ಗಾತ್ರ 6 x 8 ಎಂದು ನೀಡಲಾಗಿದೆ.,edit,insufficient,"[{""start"":0,""end"":4,""text"":""2016""}]",2006ರ ಫೋರ್ಡ್ ಮಸ್ಟಾಂಗ್ ಮುಂಭಾಗದ ಸ್ಪೀಕರ್‌ಗಳ ಗಾತ್ರ 6 x 8 ಎಂದು ನೀಡಲಾಗಿದೆ.,claude-ai-review,False,"Judgment call: evidence is about the 2006 Mustang only; it says nothing about a 2016 model, so insufficient rather than contradicted. Correction restores 2006."
+candidate-047,12246,validation,en,kn,negation,synthetic_mutation,True,"passage 1:Car speaker fit guide-FORD MUSTANG 2006. According to our database, here are the speakers types that go in your FORD MUSTANG 2006 car, along with their location: 1  Front: 6 x 8. 2  Rear: unable to determine speaker type. 3  Front door: 6 x 8. 4  Back door: 6 x 8. 5  Rear deck: 6 x 8.
+
+passage 2:According to our database, here are the speakers types that go in your FORD MUSTANG 2006 car, along with their location: 1  Front: 6 x 8. 2  Rear: unable to determine speaker type. 3  Front door: 6 x 8. 4  Back door: 6 x 8.
+
+passage 3:According to our database, here are the speakers types that go in your FORD MUSTANG 2006 car, along with their location: 1  Front: 6 x 8. 2  Rear: unable to determine speaker type. 3  Front door: 6 x 8.
+
+",2006ರ ಫೋರ್ಡ್ ಮಸ್ಟಾಂಗ್ ಮುಂಭಾಗದ ಸ್ಪೀಕರ್‌ಗಳ ಗಾತ್ರ 6 x 8 ಎಂದು ನೀಡಲಾಗಿದೆ. ಇದು ನಿಜವಲ್ಲ.,contradicted,2006ರ ಫೋರ್ಡ್ ಮಸ್ಟಾಂಗ್ ಮುಂಭಾಗದ ಸ್ಪೀಕರ್‌ಗಳ ಗಾತ್ರ 6 x 8 ಎಂದು ನೀಡಲಾಗಿದೆ. ಇದು ನಿಜವಲ್ಲ.,2006ರ ಫೋರ್ಡ್ ಮಸ್ಟಾಂಗ್ ಮುಂಭಾಗದ ಸ್ಪೀಕರ್‌ಗಳ ಗಾತ್ರ 6 x 8 ಎಂದು ನೀಡಲಾಗಿದೆ.,accept,,,,claude-ai-review,False,
+candidate-048,12246,validation,en,kn,unsupported_addition,synthetic_mutation,True,"passage 1:Car speaker fit guide-FORD MUSTANG 2006. According to our database, here are the speakers types that go in your FORD MUSTANG 2006 car, along with their location: 1  Front: 6 x 8. 2  Rear: unable to determine speaker type. 3  Front door: 6 x 8. 4  Back door: 6 x 8. 5  Rear deck: 6 x 8.
+
+passage 2:According to our database, here are the speakers types that go in your FORD MUSTANG 2006 car, along with their location: 1  Front: 6 x 8. 2  Rear: unable to determine speaker type. 3  Front door: 6 x 8. 4  Back door: 6 x 8.
+
+passage 3:According to our database, here are the speakers types that go in your FORD MUSTANG 2006 car, along with their location: 1  Front: 6 x 8. 2  Rear: unable to determine speaker type. 3  Front door: 6 x 8.
+
+",2006ರ ಫೋರ್ಡ್ ಮಸ್ಟಾಂಗ್ ಮುಂಭಾಗದ ಸ್ಪೀಕರ್‌ಗಳ ಗಾತ್ರ 6 x 8 ಎಂದು ನೀಡಲಾಗಿದೆ. ಈ ಸೇವೆಗೆ 999 ರೂಪಾಯಿ ವೆಚ್ಚವಾಗುತ್ತದೆ.,insufficient,ಈ ಸೇವೆಗೆ 999 ರೂಪಾಯಿ ವೆಚ್ಚವಾಗುತ್ತದೆ.,,accept,,,,claude-ai-review,False,
+candidate-049,12246,validation,en,en,real_rag_draft,real_rag_draft,False,"passage 1:Car speaker fit guide-FORD MUSTANG 2006. According to our database, here are the speakers types that go in your FORD MUSTANG 2006 car, along with their location: 1  Front: 6 x 8. 2  Rear: unable to determine speaker type. 3  Front door: 6 x 8. 4  Back door: 6 x 8. 5  Rear deck: 6 x 8.
+
+passage 2:According to our database, here are the speakers types that go in your FORD MUSTANG 2006 car, along with their location: 1  Front: 6 x 8. 2  Rear: unable to determine speaker type. 3  Front door: 6 x 8. 4  Back door: 6 x 8.
+
+passage 3:According to our database, here are the speakers types that go in your FORD MUSTANG 2006 car, along with their location: 1  Front: 6 x 8. 2  Rear: unable to determine speaker type. 3  Front door: 6 x 8.
+
+",Unable to answer based on given passages.,supported,,,reject,,,,claude-ai-review,False,"Abstention (""unable to answer""), not a verifiable factual claim; original question not available. Excluded."
+candidate-050,12246,validation,kn,en,real_rag_draft,real_rag_draft,True,2006ರ ಫೋರ್ಡ್ ಮಸ್ಟಾಂಗ್ ಮುಂಭಾಗದ ಸ್ಪೀಕರ್‌ಗಳ ಗಾತ್ರ 6 x 8 ಎಂದು ನೀಡಲಾಗಿದೆ.,Unable to answer based on given passages.,supported,,,reject,,,,claude-ai-review,False,"Abstention, not a verifiable claim; evidence is also the shortened Kannada fact. Excluded."
+candidate-051,12170,train,kn,en,correct_claim,machine_authored_claim,True,ಕೆನಡಾ ಅರ್ಹತೆ ಪಡೆದರೆ ಟೊರೊಂಟೊದಲ್ಲಿ ರಾತ್ರಿ 8 ಗಂಟೆಗೆ ET ಸಮಯದಲ್ಲಿ ಆಡುತ್ತದೆ.,"If Canada qualifies, it will play in Toronto at 8 p.m. ET.",supported,,,accept,,,,claude-ai-review,False,
+candidate-052,12170,train,kn,en,wrong_number,synthetic_mutation,True,ಕೆನಡಾ ಅರ್ಹತೆ ಪಡೆದರೆ ಟೊರೊಂಟೊದಲ್ಲಿ ರಾತ್ರಿ 8 ಗಂಟೆಗೆ ET ಸಮಯದಲ್ಲಿ ಆಡುತ್ತದೆ.,"If Canada qualifies, it will play in Toronto at 4 p.m. ET.",contradicted,4,"If Canada qualifies, it will play in Toronto at 8 p.m. ET.",accept,,,,claude-ai-review,False,
+candidate-053,12170,train,kn,en,negation,synthetic_mutation,True,ಕೆನಡಾ ಅರ್ಹತೆ ಪಡೆದರೆ ಟೊರೊಂಟೊದಲ್ಲಿ ರಾತ್ರಿ 8 ಗಂಟೆಗೆ ET ಸಮಯದಲ್ಲಿ ಆಡುತ್ತದೆ.,"It is not true that if Canada qualifies, it will play in Toronto at 8 p.m. ET.",contradicted,"It is not true that if Canada qualifies, it will play in Toronto at 8 p.m. ET.","If Canada qualifies, it will play in Toronto at 8 p.m. ET.",accept,,,,claude-ai-review,False,
+candidate-054,12170,train,kn,en,unsupported_addition,synthetic_mutation,True,ಕೆನಡಾ ಅರ್ಹತೆ ಪಡೆದರೆ ಟೊರೊಂಟೊದಲ್ಲಿ ರಾತ್ರಿ 8 ಗಂಟೆಗೆ ET ಸಮಯದಲ್ಲಿ ಆಡುತ್ತದೆ.,"If Canada qualifies, it will play in Toronto at 8 p.m. ET. The service costs 999 rupees.",insufficient,The service costs 999 rupees.,,accept,,,,claude-ai-review,False,
+candidate-055,12170,train,en,kn,correct_claim,machine_authored_claim,True,"passage 1:With qualification for the quarter-finals and semifinals, Canada will play in Toronto at 8 p.m. ET. Canada’s National Junior Team will play three pre-competition games, in Toronto (Dec. 19), Ottawa, Ont.
+
+passage 2:Notes. 1  Upon qualifying Canada would play the late quarter final and semi-final games (match ups do not change, only game times if required). 2  Upon qualifying Canada will play their quarter final game – no matter what seed in Toronto.
+
+passage 3:Loading competition schedule... Quarter-Finals: Stockholm: (1S-4S) & (2S-3S); Helsinki: (1H-4H) & (2H-3H).If qualified for the Quarter-Finals, Finland will play the evening game in Helsinki.If qualified for the Quarter-Finals, Sweden will play the evening game in Stockholm.
+
+",ಕೆನಡಾ ಅರ್ಹತೆ ಪಡೆದರೆ ಟೊರೊಂಟೊದಲ್ಲಿ ರಾತ್ರಿ 8 ಗಂಟೆಗೆ ET ಸಮಯದಲ್ಲಿ ಆಡುತ್ತದೆ.,supported,,,accept,,,,claude-ai-review,False,
+candidate-056,12170,train,en,kn,wrong_number,synthetic_mutation,True,"passage 1:With qualification for the quarter-finals and semifinals, Canada will play in Toronto at 8 p.m. ET. Canada’s National Junior Team will play three pre-competition games, in Toronto (Dec. 19), Ottawa, Ont.
+
+passage 2:Notes. 1  Upon qualifying Canada would play the late quarter final and semi-final games (match ups do not change, only game times if required). 2  Upon qualifying Canada will play their quarter final game – no matter what seed in Toronto.
+
+passage 3:Loading competition schedule... Quarter-Finals: Stockholm: (1S-4S) & (2S-3S); Helsinki: (1H-4H) & (2H-3H).If qualified for the Quarter-Finals, Finland will play the evening game in Helsinki.If qualified for the Quarter-Finals, Sweden will play the evening game in Stockholm.
+
+",ಕೆನಡಾ ಅರ್ಹತೆ ಪಡೆದರೆ ಟೊರೊಂಟೊದಲ್ಲಿ ರಾತ್ರಿ 4 ಗಂಟೆಗೆ ET ಸಮಯದಲ್ಲಿ ಆಡುತ್ತದೆ.,contradicted,4,ಕೆನಡಾ ಅರ್ಹತೆ ಪಡೆದರೆ ಟೊರೊಂಟೊದಲ್ಲಿ ರಾತ್ರಿ 8 ಗಂಟೆಗೆ ET ಸಮಯದಲ್ಲಿ ಆಡುತ್ತದೆ.,accept,,,,claude-ai-review,False,"Mutated Kannada claim says ""ರಾತ್ರಿ 4 ಗಂಟೆಗೆ"" (night 4 o'clock), slightly unnatural for 4 p.m., but still conflicts with 8 p.m. ET."
+candidate-057,12170,train,en,kn,negation,synthetic_mutation,True,"passage 1:With qualification for the quarter-finals and semifinals, Canada will play in Toronto at 8 p.m. ET. Canada’s National Junior Team will play three pre-competition games, in Toronto (Dec. 19), Ottawa, Ont.
+
+passage 2:Notes. 1  Upon qualifying Canada would play the late quarter final and semi-final games (match ups do not change, only game times if required). 2  Upon qualifying Canada will play their quarter final game – no matter what seed in Toronto.
+
+passage 3:Loading competition schedule... Quarter-Finals: Stockholm: (1S-4S) & (2S-3S); Helsinki: (1H-4H) & (2H-3H).If qualified for the Quarter-Finals, Finland will play the evening game in Helsinki.If qualified for the Quarter-Finals, Sweden will play the evening game in Stockholm.
+
+",ಕೆನಡಾ ಅರ್ಹತೆ ಪಡೆದರೆ ಟೊರೊಂಟೊದಲ್ಲಿ ರಾತ್ರಿ 8 ಗಂಟೆಗೆ ET ಸಮಯದಲ್ಲಿ ಆಡುತ್ತದೆ. ಇದು ನಿಜವಲ್ಲ.,contradicted,ಕೆನಡಾ ಅರ್ಹತೆ ಪಡೆದರೆ ಟೊರೊಂಟೊದಲ್ಲಿ ರಾತ್ರಿ 8 ಗಂಟೆಗೆ ET ಸಮಯದಲ್ಲಿ ಆಡುತ್ತದೆ. ಇದು ನಿಜವಲ್ಲ.,ಕೆನಡಾ ಅರ್ಹತೆ ಪಡೆದರೆ ಟೊರೊಂಟೊದಲ್ಲಿ ರಾತ್ರಿ 8 ಗಂಟೆಗೆ ET ಸಮಯದಲ್ಲಿ ಆಡುತ್ತದೆ.,accept,,,,claude-ai-review,False,
+candidate-058,12170,train,en,kn,unsupported_addition,synthetic_mutation,True,"passage 1:With qualification for the quarter-finals and semifinals, Canada will play in Toronto at 8 p.m. ET. Canada’s National Junior Team will play three pre-competition games, in Toronto (Dec. 19), Ottawa, Ont.
+
+passage 2:Notes. 1  Upon qualifying Canada would play the late quarter final and semi-final games (match ups do not change, only game times if required). 2  Upon qualifying Canada will play their quarter final game – no matter what seed in Toronto.
+
+passage 3:Loading competition schedule... Quarter-Finals: Stockholm: (1S-4S) & (2S-3S); Helsinki: (1H-4H) & (2H-3H).If qualified for the Quarter-Finals, Finland will play the evening game in Helsinki.If qualified for the Quarter-Finals, Sweden will play the evening game in Stockholm.
+
+",ಕೆನಡಾ ಅರ್ಹತೆ ಪಡೆದರೆ ಟೊರೊಂಟೊದಲ್ಲಿ ರಾತ್ರಿ 8 ಗಂಟೆಗೆ ET ಸಮಯದಲ್ಲಿ ಆಡುತ್ತದೆ. ಈ ಸೇವೆಗೆ 999 ರೂಪಾಯಿ ವೆಚ್ಚವಾಗುತ್ತದೆ.,insufficient,ಈ ಸೇವೆಗೆ 999 ರೂಪಾಯಿ ವೆಚ್ಚವಾಗುತ್ತದೆ.,,accept,,,,claude-ai-review,False,
+candidate-059,12170,train,en,en,real_rag_draft,real_rag_draft,False,"passage 1:With qualification for the quarter-finals and semifinals, Canada will play in Toronto at 8 p.m. ET. Canada’s National Junior Team will play three pre-competition games, in Toronto (Dec. 19), Ottawa, Ont.
+
+passage 2:Notes. 1  Upon qualifying Canada would play the late quarter final and semi-final games (match ups do not change, only game times if required). 2  Upon qualifying Canada will play their quarter final game – no matter what seed in Toronto.
+
+passage 3:Loading competition schedule... Quarter-Finals: Stockholm: (1S-4S) & (2S-3S); Helsinki: (1H-4H) & (2H-3H).If qualified for the Quarter-Finals, Finland will play the evening game in Helsinki.If qualified for the Quarter-Finals, Sweden will play the evening game in Stockholm.
+
+",Unable to answer based on given passages.,supported,,,reject,,,,claude-ai-review,False,"Abstention (""unable to answer""), not a verifiable factual claim; original question not available. Excluded."
+candidate-060,12170,train,kn,en,real_rag_draft,real_rag_draft,True,ಕೆನಡಾ ಅರ್ಹತೆ ಪಡೆದರೆ ಟೊರೊಂಟೊದಲ್ಲಿ ರಾತ್ರಿ 8 ಗಂಟೆಗೆ ET ಸಮಯದಲ್ಲಿ ಆಡುತ್ತದೆ.,Unable to answer based on given passages.,supported,,,reject,,,,claude-ai-review,False,"Abstention, not a verifiable claim; evidence is also the shortened Kannada fact. Excluded."
+candidate-061,14362,train,kn,en,correct_claim,machine_authored_claim,True,ಸ್ವೀಕರಿಸಬೇಕಾದ ಖಾತೆಗಳನ್ನು ಪ್ರಸ್ತುತ ಆಸ್ತಿಯಾಗಿ ವರ್ಗೀಕರಿಸಲಾಗಿದೆ.,Accounts receivable are classified as a current asset.,supported,,,accept,,,,claude-ai-review,False,
+candidate-062,14362,train,kn,en,wrong_name,synthetic_mutation,True,ಸ್ವೀಕರಿಸಬೇಕಾದ ಖಾತೆಗಳನ್ನು ಪ್ರಸ್ತುತ ಆಸ್ತಿಯಾಗಿ ವರ್ಗೀಕರಿಸಲಾಗಿದೆ.,Accounts receivable are classified as a current liability.,contradicted,liability,Accounts receivable are classified as a current asset.,accept,,,,claude-ai-review,False,
+candidate-063,14362,train,kn,en,negation,synthetic_mutation,True,ಸ್ವೀಕರಿಸಬೇಕಾದ ಖಾತೆಗಳನ್ನು ಪ್ರಸ್ತುತ ಆಸ್ತಿಯಾಗಿ ವರ್ಗೀಕರಿಸಲಾಗಿದೆ.,It is not true that accounts receivable are classified as a current asset.,contradicted,It is not true that accounts receivable are classified as a current asset.,Accounts receivable are classified as a current asset.,accept,,,,claude-ai-review,False,
+candidate-064,14362,train,kn,en,unsupported_addition,synthetic_mutation,True,ಸ್ವೀಕರಿಸಬೇಕಾದ ಖಾತೆಗಳನ್ನು ಪ್ರಸ್ತುತ ಆಸ್ತಿಯಾಗಿ ವರ್ಗೀಕರಿಸಲಾಗಿದೆ.,Accounts receivable are classified as a current asset. The service costs 999 rupees.,insufficient,The service costs 999 rupees.,,accept,,,,claude-ai-review,False,
+candidate-065,14362,train,en,kn,correct_claim,machine_authored_claim,True,"passage 1:Other differences between accounts receivable and payable are as follows: 1  Receivables are classified as a current asset, while payables are classified as a current liability. 2  Receivables may be offset by an allowance for doubtful accounts, while payables have no such offset.
+
+passage 2:The difference between accounts receivable and accounts payable. Accounts receivable are the amounts owed to a company by its customers, while accounts payable are the amounts that a company owes to its suppliers.
+
+passage 3:1 Accounts Payable (A/P) is recorded as a liability, while Accounts Receivable (A/R) is considered an asset. 2  Accounts Payable (A/P) will decrease the company’s cash while the opposite will happen with Accounts Receivable (A/R).
+
+",ಸ್ವೀಕರಿಸಬೇಕಾದ ಖಾತೆಗಳನ್ನು ಪ್ರಸ್ತುತ ಆಸ್ತಿಯಾಗಿ ವರ್ಗೀಕರಿಸಲಾಗಿದೆ.,supported,,,accept,,,,claude-ai-review,False,
+candidate-066,14362,train,en,kn,wrong_name,synthetic_mutation,True,"passage 1:Other differences between accounts receivable and payable are as follows: 1  Receivables are classified as a current asset, while payables are classified as a current liability. 2  Receivables may be offset by an allowance for doubtful accounts, while payables have no such offset.
+
+passage 2:The difference between accounts receivable and accounts payable. Accounts receivable are the amounts owed to a company by its customers, while accounts payable are the amounts that a company owes to its suppliers.
+
+passage 3:1 Accounts Payable (A/P) is recorded as a liability, while Accounts Receivable (A/R) is considered an asset. 2  Accounts Payable (A/P) will decrease the company’s cash while the opposite will happen with Accounts Receivable (A/R).
+
+",ಸ್ವೀಕರಿಸಬೇಕಾದ ಖಾತೆಗಳನ್ನು ಪ್ರಸ್ತುತ ಬಾಧ್ಯತೆಯಾಗಿ ವರ್ಗೀಕರಿಸಲಾಗಿದೆ.,contradicted,ಬಾಧ್ಯತೆಯಾಗಿ,ಸ್ವೀಕರಿಸಬೇಕಾದ ಖಾತೆಗಳನ್ನು ಪ್ರಸ್ತುತ ಆಸ್ತಿಯಾಗಿ ವರ್ಗೀಕರಿಸಲಾಗಿದೆ.,accept,,,,claude-ai-review,False,
+candidate-067,14362,train,en,kn,negation,synthetic_mutation,True,"passage 1:Other differences between accounts receivable and payable are as follows: 1  Receivables are classified as a current asset, while payables are classified as a current liability. 2  Receivables may be offset by an allowance for doubtful accounts, while payables have no such offset.
+
+passage 2:The difference between accounts receivable and accounts payable. Accounts receivable are the amounts owed to a company by its customers, while accounts payable are the amounts that a company owes to its suppliers.
+
+passage 3:1 Accounts Payable (A/P) is recorded as a liability, while Accounts Receivable (A/R) is considered an asset. 2  Accounts Payable (A/P) will decrease the company’s cash while the opposite will happen with Accounts Receivable (A/R).
+
+",ಸ್ವೀಕರಿಸಬೇಕಾದ ಖಾತೆಗಳನ್ನು ಪ್ರಸ್ತುತ ಆಸ್ತಿಯಾಗಿ ವರ್ಗೀಕರಿಸಲಾಗಿದೆ. ಇದು ನಿಜವಲ್ಲ.,contradicted,ಸ್ವೀಕರಿಸಬೇಕಾದ ಖಾತೆಗಳನ್ನು ಪ್ರಸ್ತುತ ಆಸ್ತಿಯಾಗಿ ವರ್ಗೀಕರಿಸಲಾಗಿದೆ. ಇದು ನಿಜವಲ್ಲ.,ಸ್ವೀಕರಿಸಬೇಕಾದ ಖಾತೆಗಳನ್ನು ಪ್ರಸ್ತುತ ಆಸ್ತಿಯಾಗಿ ವರ್ಗೀಕರಿಸಲಾಗಿದೆ.,accept,,,,claude-ai-review,False,
+candidate-068,14362,train,en,kn,unsupported_addition,synthetic_mutation,True,"passage 1:Other differences between accounts receivable and payable are as follows: 1  Receivables are classified as a current asset, while payables are classified as a current liability. 2  Receivables may be offset by an allowance for doubtful accounts, while payables have no such offset.
+
+passage 2:The difference between accounts receivable and accounts payable. Accounts receivable are the amounts owed to a company by its customers, while accounts payable are the amounts that a company owes to its suppliers.
+
+passage 3:1 Accounts Payable (A/P) is recorded as a liability, while Accounts Receivable (A/R) is considered an asset. 2  Accounts Payable (A/P) will decrease the company’s cash while the opposite will happen with Accounts Receivable (A/R).
+
+",ಸ್ವೀಕರಿಸಬೇಕಾದ ಖಾತೆಗಳನ್ನು ಪ್ರಸ್ತುತ ಆಸ್ತಿಯಾಗಿ ವರ್ಗೀಕರಿಸಲಾಗಿದೆ. ಈ ಸೇವೆಗೆ 999 ರೂಪಾಯಿ ವೆಚ್ಚವಾಗುತ್ತದೆ.,insufficient,ಈ ಸೇವೆಗೆ 999 ರೂಪಾಯಿ ವೆಚ್ಚವಾಗುತ್ತದೆ.,,accept,,,,claude-ai-review,False,
+candidate-069,14362,train,en,en,real_rag_draft,real_rag_draft,False,"passage 1:Other differences between accounts receivable and payable are as follows: 1  Receivables are classified as a current asset, while payables are classified as a current liability. 2  Receivables may be offset by an allowance for doubtful accounts, while payables have no such offset.
+
+passage 2:The difference between accounts receivable and accounts payable. Accounts receivable are the amounts owed to a company by its customers, while accounts payable are the amounts that a company owes to its suppliers.
+
+passage 3:1 Accounts Payable (A/P) is recorded as a liability, while Accounts Receivable (A/R) is considered an asset. 2  Accounts Payable (A/P) will decrease the company’s cash while the opposite will happen with Accounts Receivable (A/R).
+
+",Accounts receivable and accounts payable differ in several ways.,supported,,,accept,,,,claude-ai-review,False,
+candidate-070,14362,train,kn,en,real_rag_draft,real_rag_draft,True,ಸ್ವೀಕರಿಸಬೇಕಾದ ಖಾತೆಗಳನ್ನು ಪ್ರಸ್ತುತ ಆಸ್ತಿಯಾಗಿ ವರ್ಗೀಕರಿಸಲಾಗಿದೆ.,Accounts receivable and accounts payable differ in several ways.,supported,,,edit,insufficient,"[{""start"":0,""end"":64,""text"":""Accounts receivable and accounts payable differ in several ways.""}]",,claude-ai-review,False,Evidence is the shortened Kannada fact (receivables are a current asset). Nothing about payables or how they differ.
+candidate-071,12222,train,kn,en,correct_claim,machine_authored_claim,True,WPS ಎಂದರೆ Wi-Fi Protected Setup.,WPS stands for Wi-Fi Protected Setup.,supported,,,accept,,,,claude-ai-review,False,
+candidate-072,12222,train,kn,en,wrong_name,synthetic_mutation,True,WPS ಎಂದರೆ Wi-Fi Protected Setup.,WPS stands for Wi-Fi Public Setup.,contradicted,Public,WPS stands for Wi-Fi Protected Setup.,accept,,,,claude-ai-review,False,
+candidate-073,12222,train,kn,en,negation,synthetic_mutation,True,WPS ಎಂದರೆ Wi-Fi Protected Setup.,It is not true that wPS stands for Wi-Fi Protected Setup.,contradicted,It is not true that wPS stands for Wi-Fi Protected Setup.,WPS stands for Wi-Fi Protected Setup.,accept,,,,claude-ai-review,False,
+candidate-074,12222,train,kn,en,unsupported_addition,synthetic_mutation,True,WPS ಎಂದರೆ Wi-Fi Protected Setup.,WPS stands for Wi-Fi Protected Setup. The service costs 999 rupees.,insufficient,The service costs 999 rupees.,,accept,,,,claude-ai-review,False,
+candidate-075,12222,train,en,kn,correct_claim,machine_authored_claim,True,"passage 1:To connect to a WiFi using WPS PIN on Samsung Galaxy Precedent with android OS, follow these steps:- - Go to home screen. - Select the menu option. - Tap on settings icon.
+
+passage 2:To connect to a WiFi using WPS PIN on Samsung Galaxy Precedent with android OS, follow these steps:- - Go to home screen. - Select the menu option. - Tap on settings icon. - Select wireless & networks option. - Check the WiFi check box.
+
+passage 3:WPS (Wi-Fi Protected Setup) is a feature allowing devices to more easily connect to Wi-Fi access points without typing in a password which may be quite long. A common way that WPS is implemented involves displaying a secret PIN code on the Wi-Fi access point, and requiring that the same PIN be typed into the device.
+
+",WPS ಎಂದರೆ Wi-Fi Protected Setup.,supported,,,accept,,,,claude-ai-review,False,
+candidate-076,12222,train,en,kn,wrong_name,synthetic_mutation,True,"passage 1:To connect to a WiFi using WPS PIN on Samsung Galaxy Precedent with android OS, follow these steps:- - Go to home screen. - Select the menu option. - Tap on settings icon.
+
+passage 2:To connect to a WiFi using WPS PIN on Samsung Galaxy Precedent with android OS, follow these steps:- - Go to home screen. - Select the menu option. - Tap on settings icon. - Select wireless & networks option. - Check the WiFi check box.
+
+passage 3:WPS (Wi-Fi Protected Setup) is a feature allowing devices to more easily connect to Wi-Fi access points without typing in a password which may be quite long. A common way that WPS is implemented involves displaying a secret PIN code on the Wi-Fi access point, and requiring that the same PIN be typed into the device.
+
+",WPS ಎಂದರೆ Wi-Fi Public Setup.,contradicted,Public,WPS ಎಂದರೆ Wi-Fi Protected Setup.,accept,,,,claude-ai-review,False,
+candidate-077,12222,train,en,kn,negation,synthetic_mutation,True,"passage 1:To connect to a WiFi using WPS PIN on Samsung Galaxy Precedent with android OS, follow these steps:- - Go to home screen. - Select the menu option. - Tap on settings icon.
+
+passage 2:To connect to a WiFi using WPS PIN on Samsung Galaxy Precedent with android OS, follow these steps:- - Go to home screen. - Select the menu option. - Tap on settings icon. - Select wireless & networks option. - Check the WiFi check box.
+
+passage 3:WPS (Wi-Fi Protected Setup) is a feature allowing devices to more easily connect to Wi-Fi access points without typing in a password which may be quite long. A common way that WPS is implemented involves displaying a secret PIN code on the Wi-Fi access point, and requiring that the same PIN be typed into the device.
+
+",WPS ಎಂದರೆ Wi-Fi Protected Setup. ಇದು ನಿಜವಲ್ಲ.,contradicted,WPS ಎಂದರೆ Wi-Fi Protected Setup. ಇದು ನಿಜವಲ್ಲ.,WPS ಎಂದರೆ Wi-Fi Protected Setup.,accept,,,,claude-ai-review,False,
+candidate-078,12222,train,en,kn,unsupported_addition,synthetic_mutation,True,"passage 1:To connect to a WiFi using WPS PIN on Samsung Galaxy Precedent with android OS, follow these steps:- - Go to home screen. - Select the menu option. - Tap on settings icon.
+
+passage 2:To connect to a WiFi using WPS PIN on Samsung Galaxy Precedent with android OS, follow these steps:- - Go to home screen. - Select the menu option. - Tap on settings icon. - Select wireless & networks option. - Check the WiFi check box.
+
+passage 3:WPS (Wi-Fi Protected Setup) is a feature allowing devices to more easily connect to Wi-Fi access points without typing in a password which may be quite long. A common way that WPS is implemented involves displaying a secret PIN code on the Wi-Fi access point, and requiring that the same PIN be typed into the device.
+
+",WPS ಎಂದರೆ Wi-Fi Protected Setup. ಈ ಸೇವೆಗೆ 999 ರೂಪಾಯಿ ವೆಚ್ಚವಾಗುತ್ತದೆ.,insufficient,ಈ ಸೇವೆಗೆ 999 ರೂಪಾಯಿ ವೆಚ್ಚವಾಗುತ್ತದೆ.,,accept,,,,claude-ai-review,False,
+candidate-079,12222,train,en,en,real_rag_draft,real_rag_draft,False,"passage 1:To connect to a WiFi using WPS PIN on Samsung Galaxy Precedent with android OS, follow these steps:- - Go to home screen. - Select the menu option. - Tap on settings icon.
+
+passage 2:To connect to a WiFi using WPS PIN on Samsung Galaxy Precedent with android OS, follow these steps:- - Go to home screen. - Select the menu option. - Tap on settings icon. - Select wireless & networks option. - Check the WiFi check box.
+
+passage 3:WPS (Wi-Fi Protected Setup) is a feature allowing devices to more easily connect to Wi-Fi access points without typing in a password which may be quite long. A common way that WPS is implemented involves displaying a secret PIN code on the Wi-Fi access point, and requiring that the same PIN be typed into the device.
+
+","To find the WPS PIN on an Android device like a Samsung Galaxy Precedent, follow these steps: go to the home screen, select the menu option, tap on the settings icon, and select the wireless & networks option.",supported,,,edit,contradicted,"[{""start"":3,""end"":19,""text"":""find the WPS PIN""}]","To connect to WiFi using the WPS PIN on an Android device like a Samsung Galaxy Precedent, follow these steps: go to the home screen, select the menu option, tap on the settings icon, and select the wireless & networks option.",claude-ai-review,False,"Evidence says these steps are for connecting to WiFi using a WPS PIN, not for finding the PIN. Steps themselves match passage 2."
+candidate-080,12222,train,kn,en,real_rag_draft,real_rag_draft,True,WPS ಎಂದರೆ Wi-Fi Protected Setup.,"To find the WPS PIN on an Android device like a Samsung Galaxy Precedent, follow these steps: go to the home screen, select the menu option, tap on the settings icon, and select the wireless & networks option.",supported,,,edit,insufficient,"[{""start"":0,""end"":209,""text"":""To find the WPS PIN on an Android device like a Samsung Galaxy Precedent, follow these steps: go to the home screen, select the menu option, tap on the settings icon, and select the wireless & networks option.""}]",,claude-ai-review,False,Evidence is the shortened Kannada fact (WPS = Wi-Fi Protected Setup). The Android steps are not in this evidence.
+candidate-081,15202,train,kn,en,correct_claim,machine_authored_claim,True,ಐವತ್ತು ನಕ್ಷತ್ರಗಳು ಪ್ರಸ್ತುತ ಐವತ್ತು ರಾಜ್ಯಗಳನ್ನು ಪ್ರತಿನಿಧಿಸುತ್ತವೆ.,The fifty stars represent the fifty current states.,supported,,,accept,,,,claude-ai-review,False,
+candidate-082,15202,train,kn,en,wrong_number,synthetic_mutation,True,ಐವತ್ತು ನಕ್ಷತ್ರಗಳು ಪ್ರಸ್ತುತ ಐವತ್ತು ರಾಜ್ಯಗಳನ್ನು ಪ್ರತಿನಿಧಿಸುತ್ತವೆ.,The sixty stars represent the fifty current states.,contradicted,sixty,The fifty stars represent the fifty current states.,accept,,,,claude-ai-review,False,
+candidate-083,15202,train,kn,en,negation,synthetic_mutation,True,ಐವತ್ತು ನಕ್ಷತ್ರಗಳು ಪ್ರಸ್ತುತ ಐವತ್ತು ರಾಜ್ಯಗಳನ್ನು ಪ್ರತಿನಿಧಿಸುತ್ತವೆ.,It is not true that the fifty stars represent the fifty current states.,contradicted,It is not true that the fifty stars represent the fifty current states.,The fifty stars represent the fifty current states.,accept,,,,claude-ai-review,False,
+candidate-084,15202,train,kn,en,unsupported_addition,synthetic_mutation,True,ಐವತ್ತು ನಕ್ಷತ್ರಗಳು ಪ್ರಸ್ತುತ ಐವತ್ತು ರಾಜ್ಯಗಳನ್ನು ಪ್ರತಿನಿಧಿಸುತ್ತವೆ.,The fifty stars represent the fifty current states. The service costs 999 rupees.,insufficient,The service costs 999 rupees.,,accept,,,,claude-ai-review,False,
+candidate-085,15202,train,en,kn,correct_claim,machine_authored_claim,True,"passage 1:Literally, the thirteen stripes on the flag represent the thirteen original colonies. The fifty stars represent the fifty current states. Figuratively, the flag stands for freedom and democracy. It represents the unity of America, our common cause, and the hope for a better tomorrow.
+
+passage 2:The American U.S. Flag, stands for the United States Of America:D, Shown below are what the colors of the flag stands for:) Red - Hardiness and valor White - Purity and innocence
+
+passage 3:The stars represent the states in the union, currently ten rows of five stars equaling 50 states. even though America was splitting from mother England, the red white and blue colors represent an enduring tie to the colors of the United Kingdom's own red white and blue.
+
+",ಐವತ್ತು ನಕ್ಷತ್ರಗಳು ಪ್ರಸ್ತುತ ಐವತ್ತು ರಾಜ್ಯಗಳನ್ನು ಪ್ರತಿನಿಧಿಸುತ್ತವೆ.,supported,,,accept,,,,claude-ai-review,False,
+candidate-086,15202,train,en,kn,wrong_number,synthetic_mutation,True,"passage 1:Literally, the thirteen stripes on the flag represent the thirteen original colonies. The fifty stars represent the fifty current states. Figuratively, the flag stands for freedom and democracy. It represents the unity of America, our common cause, and the hope for a better tomorrow.
+
+passage 2:The American U.S. Flag, stands for the United States Of America:D, Shown below are what the colors of the flag stands for:) Red - Hardiness and valor White - Purity and innocence
+
+passage 3:The stars represent the states in the union, currently ten rows of five stars equaling 50 states. even though America was splitting from mother England, the red white and blue colors represent an enduring tie to the colors of the United Kingdom's own red white and blue.
+
+",ಅರವತ್ತು ನಕ್ಷತ್ರಗಳು ಪ್ರಸ್ತುತ ಐವತ್ತು ರಾಜ್ಯಗಳನ್ನು ಪ್ರತಿನಿಧಿಸುತ್ತವೆ.,contradicted,ಅರವತ್ತು,ಐವತ್ತು ನಕ್ಷತ್ರಗಳು ಪ್ರಸ್ತುತ ಐವತ್ತು ರಾಜ್ಯಗಳನ್ನು ಪ್ರತಿನಿಧಿಸುತ್ತವೆ.,accept,,,,claude-ai-review,False,
+candidate-087,15202,train,en,kn,negation,synthetic_mutation,True,"passage 1:Literally, the thirteen stripes on the flag represent the thirteen original colonies. The fifty stars represent the fifty current states. Figuratively, the flag stands for freedom and democracy. It represents the unity of America, our common cause, and the hope for a better tomorrow.
+
+passage 2:The American U.S. Flag, stands for the United States Of America:D, Shown below are what the colors of the flag stands for:) Red - Hardiness and valor White - Purity and innocence
+
+passage 3:The stars represent the states in the union, currently ten rows of five stars equaling 50 states. even though America was splitting from mother England, the red white and blue colors represent an enduring tie to the colors of the United Kingdom's own red white and blue.
+
+",ಐವತ್ತು ನಕ್ಷತ್ರಗಳು ಪ್ರಸ್ತುತ ಐವತ್ತು ರಾಜ್ಯಗಳನ್ನು ಪ್ರತಿನಿಧಿಸುತ್ತವೆ. ಇದು ನಿಜವಲ್ಲ.,contradicted,ಐವತ್ತು ನಕ್ಷತ್ರಗಳು ಪ್ರಸ್ತುತ ಐವತ್ತು ರಾಜ್ಯಗಳನ್ನು ಪ್ರತಿನಿಧಿಸುತ್ತವೆ. ಇದು ನಿಜವಲ್ಲ.,ಐವತ್ತು ನಕ್ಷತ್ರಗಳು ಪ್ರಸ್ತುತ ಐವತ್ತು ರಾಜ್ಯಗಳನ್ನು ಪ್ರತಿನಿಧಿಸುತ್ತವೆ.,accept,,,,claude-ai-review,False,
+candidate-088,15202,train,en,kn,unsupported_addition,synthetic_mutation,True,"passage 1:Literally, the thirteen stripes on the flag represent the thirteen original colonies. The fifty stars represent the fifty current states. Figuratively, the flag stands for freedom and democracy. It represents the unity of America, our common cause, and the hope for a better tomorrow.
+
+passage 2:The American U.S. Flag, stands for the United States Of America:D, Shown below are what the colors of the flag stands for:) Red - Hardiness and valor White - Purity and innocence
+
+passage 3:The stars represent the states in the union, currently ten rows of five stars equaling 50 states. even though America was splitting from mother England, the red white and blue colors represent an enduring tie to the colors of the United Kingdom's own red white and blue.
+
+",ಐವತ್ತು ನಕ್ಷತ್ರಗಳು ಪ್ರಸ್ತುತ ಐವತ್ತು ರಾಜ್ಯಗಳನ್ನು ಪ್ರತಿನಿಧಿಸುತ್ತವೆ. ಈ ಸೇವೆಗೆ 999 ರೂಪಾಯಿ ವೆಚ್ಚವಾಗುತ್ತದೆ.,insufficient,ಈ ಸೇವೆಗೆ 999 ರೂಪಾಯಿ ವೆಚ್ಚವಾಗುತ್ತದೆ.,,accept,,,,claude-ai-review,False,
+candidate-089,15202,train,en,en,real_rag_draft,real_rag_draft,False,"passage 1:Literally, the thirteen stripes on the flag represent the thirteen original colonies. The fifty stars represent the fifty current states. Figuratively, the flag stands for freedom and democracy. It represents the unity of America, our common cause, and the hope for a better tomorrow.
+
+passage 2:The American U.S. Flag, stands for the United States Of America:D, Shown below are what the colors of the flag stands for:) Red - Hardiness and valor White - Purity and innocence
+
+passage 3:The stars represent the states in the union, currently ten rows of five stars equaling 50 states. even though America was splitting from mother England, the red white and blue colors represent an enduring tie to the colors of the United Kingdom's own red white and blue.
+
+",The colors of the U.S.,supported,,,reject,,,,claude-ai-review,False,"Truncated fragment (""The colors of the U.S."") from sentence splitting; not a complete claim. Excluded."
+candidate-090,15202,train,kn,en,real_rag_draft,real_rag_draft,True,ಐವತ್ತು ನಕ್ಷತ್ರಗಳು ಪ್ರಸ್ತುತ ಐವತ್ತು ರಾಜ್ಯಗಳನ್ನು ಪ್ರತಿನಿಧಿಸುತ್ತವೆ.,The colors of the U.S.,supported,,,reject,,,,claude-ai-review,False,"Truncated fragment (""The colors of the U.S."") from sentence splitting; not a complete claim. Excluded."
+candidate-091,15573,train,kn,en,correct_claim,machine_authored_claim,True,ಬ್ರೋಮಿನ್ ಅನ್ನು ನೀರಿನ ಶುದ್ಧೀಕರಣಕ್ಕೆ ಬಳಸಲಾಗುತ್ತದೆ.,Bromine is used for water purification.,supported,,,accept,,,,claude-ai-review,False,
+candidate-092,15573,train,kn,en,unsupported_addition,synthetic_mutation,True,ಬ್ರೋಮಿನ್ ಅನ್ನು ನೀರಿನ ಶುದ್ಧೀಕರಣಕ್ಕೆ ಬಳಸಲಾಗುತ್ತದೆ.,Bromine is used for making bread.,insufficient,making bread,,accept,,,,claude-ai-review,False,
+candidate-093,15573,train,kn,en,negation,synthetic_mutation,True,ಬ್ರೋಮಿನ್ ಅನ್ನು ನೀರಿನ ಶುದ್ಧೀಕರಣಕ್ಕೆ ಬಳಸಲಾಗುತ್ತದೆ.,It is not true that bromine is used for water purification.,contradicted,It is not true that bromine is used for water purification.,Bromine is used for water purification.,accept,,,,claude-ai-review,False,
+candidate-094,15573,train,kn,en,unsupported_addition,synthetic_mutation,True,ಬ್ರೋಮಿನ್ ಅನ್ನು ನೀರಿನ ಶುದ್ಧೀಕರಣಕ್ಕೆ ಬಳಸಲಾಗುತ್ತದೆ.,Bromine is used for water purification. The service costs 999 rupees.,insufficient,The service costs 999 rupees.,,accept,,,,claude-ai-review,False,
+candidate-095,15573,train,en,kn,correct_claim,machine_authored_claim,True,"passage 1:Water Purification. One of the major uses of bromine is as a water purifier/disinfectant. Brominated compounds are used for water treatment in swimming pools and hot tubs. They are also used to control algae and bacterial growth in industrial processes.
+
+passage 2:1 Bromine can also be found as an alternative to chlorine in swimming pools. 2  Products containing bromine are used in agriculture and sanitation and as fire retardants (chemicals that help prevent things from catching fire).
+
+passage 3:One of the things bromine is used for is photographic film (used in camera)      Bromine is also used as water purification, making engines in cars run better, an … d are also on rare occations bromine used as a pesticide.
+
+",ಬ್ರೋಮಿನ್ ಅನ್ನು ನೀರಿನ ಶುದ್ಧೀಕರಣಕ್ಕೆ ಬಳಸಲಾಗುತ್ತದೆ.,supported,,,accept,,,,claude-ai-review,False,
+candidate-096,15573,train,en,kn,unsupported_addition,synthetic_mutation,True,"passage 1:Water Purification. One of the major uses of bromine is as a water purifier/disinfectant. Brominated compounds are used for water treatment in swimming pools and hot tubs. They are also used to control algae and bacterial growth in industrial processes.
+
+passage 2:1 Bromine can also be found as an alternative to chlorine in swimming pools. 2  Products containing bromine are used in agriculture and sanitation and as fire retardants (chemicals that help prevent things from catching fire).
+
+passage 3:One of the things bromine is used for is photographic film (used in camera)      Bromine is also used as water purification, making engines in cars run better, an … d are also on rare occations bromine used as a pesticide.
+
+",ಬ್ರೋಮಿನ್ ಅನ್ನು ರೊಟ್ಟಿ ತಯಾರಿಸಲು ಬಳಸಲಾಗುತ್ತದೆ.,insufficient,ರೊಟ್ಟಿ ತಯಾರಿಸಲು,,accept,,,,claude-ai-review,False,
+candidate-097,15573,train,en,kn,negation,synthetic_mutation,True,"passage 1:Water Purification. One of the major uses of bromine is as a water purifier/disinfectant. Brominated compounds are used for water treatment in swimming pools and hot tubs. They are also used to control algae and bacterial growth in industrial processes.
+
+passage 2:1 Bromine can also be found as an alternative to chlorine in swimming pools. 2  Products containing bromine are used in agriculture and sanitation and as fire retardants (chemicals that help prevent things from catching fire).
+
+passage 3:One of the things bromine is used for is photographic film (used in camera)      Bromine is also used as water purification, making engines in cars run better, an … d are also on rare occations bromine used as a pesticide.
+
+",ಬ್ರೋಮಿನ್ ಅನ್ನು ನೀರಿನ ಶುದ್ಧೀಕರಣಕ್ಕೆ ಬಳಸಲಾಗುತ್ತದೆ. ಇದು ನಿಜವಲ್ಲ.,contradicted,ಬ್ರೋಮಿನ್ ಅನ್ನು ನೀರಿನ ಶುದ್ಧೀಕರಣಕ್ಕೆ ಬಳಸಲಾಗುತ್ತದೆ. ಇದು ನಿಜವಲ್ಲ.,ಬ್ರೋಮಿನ್ ಅನ್ನು ನೀರಿನ ಶುದ್ಧೀಕರಣಕ್ಕೆ ಬಳಸಲಾಗುತ್ತದೆ.,accept,,,,claude-ai-review,False,
+candidate-098,15573,train,en,kn,unsupported_addition,synthetic_mutation,True,"passage 1:Water Purification. One of the major uses of bromine is as a water purifier/disinfectant. Brominated compounds are used for water treatment in swimming pools and hot tubs. They are also used to control algae and bacterial growth in industrial processes.
+
+passage 2:1 Bromine can also be found as an alternative to chlorine in swimming pools. 2  Products containing bromine are used in agriculture and sanitation and as fire retardants (chemicals that help prevent things from catching fire).
+
+passage 3:One of the things bromine is used for is photographic film (used in camera)      Bromine is also used as water purification, making engines in cars run better, an … d are also on rare occations bromine used as a pesticide.
+
+",ಬ್ರೋಮಿನ್ ಅನ್ನು ನೀರಿನ ಶುದ್ಧೀಕರಣಕ್ಕೆ ಬಳಸಲಾಗುತ್ತದೆ. ಈ ಸೇವೆಗೆ 999 ರೂಪಾಯಿ ವೆಚ್ಚವಾಗುತ್ತದೆ.,insufficient,ಈ ಸೇವೆಗೆ 999 ರೂಪಾಯಿ ವೆಚ್ಚವಾಗುತ್ತದೆ.,,accept,,,,claude-ai-review,False,
+candidate-099,15573,train,en,en,real_rag_draft,real_rag_draft,False,"passage 1:Water Purification. One of the major uses of bromine is as a water purifier/disinfectant. Brominated compounds are used for water treatment in swimming pools and hot tubs. They are also used to control algae and bacterial growth in industrial processes.
+
+passage 2:1 Bromine can also be found as an alternative to chlorine in swimming pools. 2  Products containing bromine are used in agriculture and sanitation and as fire retardants (chemicals that help prevent things from catching fire).
+
+passage 3:One of the things bromine is used for is photographic film (used in camera)      Bromine is also used as water purification, making engines in cars run better, an … d are also on rare occations bromine used as a pesticide.
+
+",Bromine is used for several purposes.,supported,,,accept,,,,claude-ai-review,False,
+candidate-100,15573,train,kn,en,real_rag_draft,real_rag_draft,True,ಬ್ರೋಮಿನ್ ಅನ್ನು ನೀರಿನ ಶುದ್ಧೀಕರಣಕ್ಕೆ ಬಳಸಲಾಗುತ್ತದೆ.,Bromine is used for several purposes.,supported,,,edit,insufficient,"[{""start"":20,""end"":36,""text"":""several purposes""}]",,claude-ai-review,False,"Evidence is the shortened Kannada fact: only water purification. ""Several purposes"" is not established."

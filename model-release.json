@@ -1,0 +1,125 @@
+{
+  "format": 1,
+  "release_url": "https://github.com/nomi-26/NLP---Multilingual-RAG-Hallucination-Localization-and-Repair/releases/download/models-v1",
+  "archives": [
+    {
+      "task": "verifier",
+      "name": "claimcheck-verifier.zip",
+      "bytes": 1129309867,
+      "sha256": "844b1fb564c2a9b9ecedf03d391a3cfb2a02b88ad9e7520386e3e00d74dc4400",
+      "files": [
+        {
+          "path": "custom/verifier/config.json",
+          "bytes": 990,
+          "sha256": "a5eeac7b4a38e165102edb899dae57d108746729da4dbace2cc5461608c6e0ba"
+        },
+        {
+          "path": "custom/verifier/label_mapping.json",
+          "bytes": 62,
+          "sha256": "e32b855da90e7c34cfc64a836f9f4dc61f84da3441311e2b03d43a0804c606d9"
+        },
+        {
+          "path": "custom/verifier/model.safetensors",
+          "bytes": 1112208084,
+          "sha256": "b18bf11cebdfc630c9238dc02e1ea43c01b912edec27043871fcab8e38fc6292"
+        },
+        {
+          "path": "custom/verifier/tokenizer.json",
+          "bytes": 17098351,
+          "sha256": "a5c7f86df050d19df94f96ba5e31ae842ffa1f89bfc68a878562e900b71aa6e6"
+        },
+        {
+          "path": "custom/verifier/tokenizer_config.json",
+          "bytes": 341,
+          "sha256": "45d44c25e701d4de0591503b45ee8cdba2460ce683839360323b954c45f1fe4b"
+        },
+        {
+          "path": "custom/verifier/training_manifest.json",
+          "bytes": 1163,
+          "sha256": "15247525d5243622f073eac4c15e8a96419a82b4a844773180444a39fb92ee51"
+        }
+      ]
+    },
+    {
+      "task": "localizer",
+      "name": "claimcheck-localizer.zip",
+      "bytes": 1126947246,
+      "sha256": "ccadc86da02515882b756fc5d973b1ace8f257cb7fde11ce2a52ba5126c2a508",
+      "files": [
+        {
+          "path": "custom/localizer/config.json",
+          "bytes": 934,
+          "sha256": "1d7d6b2aa26cdc9f3433ebc66149da963ae88f97dfbf22512f4ca3a9a9804bca"
+        },
+        {
+          "path": "custom/localizer/label_mapping.json",
+          "bytes": 60,
+          "sha256": "f46f589568942577f96f62642e4d474d2799a0e9255248ab75cff898d4dc3d5b"
+        },
+        {
+          "path": "custom/localizer/model.safetensors",
+          "bytes": 1109845500,
+          "sha256": "c1eb32b4a474783fbfcfe2fd340afb5a5266da01b9d18087bb2dc6323bbe3bb3"
+        },
+        {
+          "path": "custom/localizer/tokenizer.json",
+          "bytes": 17098352,
+          "sha256": "0edece302883049116312ab324dfb7d975245dde824fbfdb9744d78fa7e3da66"
+        },
+        {
+          "path": "custom/localizer/tokenizer_config.json",
+          "bytes": 341,
+          "sha256": "45d44c25e701d4de0591503b45ee8cdba2460ce683839360323b954c45f1fe4b"
+        },
+        {
+          "path": "custom/localizer/training_manifest.json",
+          "bytes": 1171,
+          "sha256": "f766e4da080c177a127cf06fa5464b949cad3584a3213ca8df0d41b20b5950dd"
+        }
+      ]
+    },
+    {
+      "task": "repair",
+      "name": "claimcheck-repair.zip",
+      "bytes": 1217085318,
+      "sha256": "4e11c41d295971e2a76f869f7f680618fbc2796b8093cdfe5603520f205b07e4",
+      "files": [
+        {
+          "path": "custom/repair/config.json",
+          "bytes": 804,
+          "sha256": "55dd8554a69c62630e17c959dc379ddce088670e27592d18f7b44f1a1c64dd56"
+        },
+        {
+          "path": "custom/repair/generation_config.json",
+          "bytes": 142,
+          "sha256": "c1a7ecb1262b827c6439b94754b70a16f6f96bfc0b9cc1dfabff32135d48fa8e"
+        },
+        {
+          "path": "custom/repair/label_mapping.json",
+          "bytes": 32,
+          "sha256": "553132fe0f4d1eab80bbfa7dfd8c7cb4ea9d6176ada56618248f0c7d7966f35d"
+        },
+        {
+          "path": "custom/repair/model.safetensors",
+          "bytes": 1200729512,
+          "sha256": "8eb72ed1ae39fb17c218812eb6b4c4c61f99009526adef949e867ca02763507d"
+        },
+        {
+          "path": "custom/repair/tokenizer.json",
+          "bytes": 16350027,
+          "sha256": "8327a7557ab53c14ce0d81f2a59402d55ce7bd101623cabda5a8b76c4becd0c1"
+        },
+        {
+          "path": "custom/repair/tokenizer_config.json",
+          "bytes": 2720,
+          "sha256": "004b802f41038f9adb8af550d40c1c609cc088be28970396f0e3fb66d4d4fe79"
+        },
+        {
+          "path": "custom/repair/training_manifest.json",
+          "bytes": 1081,
+          "sha256": "8158da2453861da0df3a25eb72f332240c6963eb93690e73a6022ab9aaec30f9"
+        }
+      ]
+    }
+  ]
+}

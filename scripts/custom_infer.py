@@ -67,6 +67,8 @@ def infer(claims,directory,progress_path=None):
         if correction and 'UNRESOLVED' not in correction.upper() and '<extra_id_' not in correction and any(c.isalnum() for c in correction):
             proposals.append({'text':correction,'evidence':claim['evidence'],'index':i})
             claim['repair']['proposal']=correction
+        else:
+            claim['repair']['reason']='The repair model did not produce a usable supported correction.'
     del model;gc.collect()
     if proposals:
         classify(proposals,paths['verifier'])
@@ -75,6 +77,8 @@ def infer(claims,directory,progress_path=None):
             repair['reverification']={'verdict':proposal['verdict'],'confidence':proposal['confidence']}
             if proposal['verdict']=='supported' and proposal['confidence']>=.7:
                 repair.update(status='accepted',text=proposal['text'])
+            else:
+                repair['reason']='The proposed correction did not pass verifier rechecking.'
     return claims
 
 if __name__=='__main__':

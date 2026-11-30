@@ -192,21 +192,22 @@ def create_app(store=None, warmup=True):
         return gemini_client.check_account()
 
     @app.get('/api/custom/status')
-    def custom_status():return custom_engine.status()
+    def custom_status():return {**custom_engine.status(),'verifier_review':custom_engine.verifier_review_status()}
 
     @app.post('/api/custom/query')
     def custom_query(query: Query, request:Request):
         if not query.question.strip():raise HTTPException(422,'Question must not be blank')
         available=custom_engine.status()
-        if not available['ready']:
+        review_available=custom_engine.verifier_review_status()
+        if not available['ready'] and not review_available['ready']:
             raise HTTPException(503,'Custom verification is not ready: '+ '; '.join(available['problems'])+'. No unverified answer was generated.')
         try:
             session=request.headers.get('x-chat-session')
             def progress(completed,stage):
                 if session in sessions:progress_states[session]={'completed':completed,'total':5,'stage':stage}
             run=bind_session(app.state.store.query(query.question,query.scope,query.answer_language,progress=progress),request)
-            result=bind_session(custom_engine.apply_custom(app.state.store,run,progress=progress),request)
-            if result.get('custom',{}).get('status')=='completed':progress(5,'Finished')
+            result=bind_session((custom_engine.apply_custom if available['ready'] else custom_engine.apply_verifier_review)(app.state.store,run,progress=progress),request)
+            if result.get('custom',{}).get('status')=='completed' or result.get('review',{}).get('status')=='completed':progress(5,'Finished')
             else:progress(progress_states.get(session,{}).get('completed',0),'Stopped: answer or verification did not complete')
             return result
         except (KeyError,ValueError) as exc:

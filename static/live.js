@@ -49,10 +49,10 @@ async function refreshDocuments() {
     if(ready) $('document-status').textContent='Document indexing complete.';
     else if(!docs.some(d=>d.status==='processing')) $('document-status').textContent='';
     const availability=await api('/api/custom/status');
-    customReady=availability.ready;
+    customReady=availability.ready || availability.verifier_review?.ready;
     $('send').disabled=state.busy || !ready || !customReady;
-    $('engine-status').textContent=customReady ? (availability.experimental ? 'Custom models: CPU pilot' : 'Custom models: evaluated') : 'Custom models unavailable';
-    $('engine-status').title=availability.experimental ? 'Pilot training completed. Independent evaluation is pending; the saved diagnostic failed to localize and repair its test error.' : '';
+    $('engine-status').textContent=availability.ready ? (availability.experimental ? 'Custom models: trained, evaluation pending' : 'Custom models: evaluated') : availability.verifier_review?.ready ? 'Experimental verifier + local recheck' : 'Custom models unavailable';
+    $('engine-status').title=availability.experimental ? 'Full training completed. Independent held-out evaluation is pending.' : '';
     const health = await api('/api/health');
     $('live-status').textContent = 'CPU embeddings: ' + health.embedding_status + ' · Chroma chunks: ' + health.chroma_chunks +
       ' · Generator: ' + health.generation_model + ' (' + health.generation_provider + ')';
@@ -94,6 +94,8 @@ function citationButtons(text, run) {
 }
 
 function renderedDraft(run, view='original') {
+  if(view==='fixed' && run.review?.status==='completed') return citationButtons(run.review.reviewed_answer,run);
+  if(view==='fixed' && run.custom?.safe_answer) return '<span class="span supported" title="Evidence-grounded abstention">'+citationButtons(run.custom.safe_answer.text,run)+'</span>';
   if(view==='fixed' && run.custom?.status==='completed'){
     const chars=Array.from(run.draft);let cursor=0,html='';
     for(const claim of [...run.custom.claims].sort((a,b)=>a.start-b.start)){
@@ -104,7 +106,14 @@ function renderedDraft(run, view='original') {
     return html+citationButtons(chars.slice(cursor).join(''),run);
   }
   if (run.custom?.status !== 'completed') return citationButtons(run.draft,run);
-  const spans=run.custom.claims.flatMap((claim,index)=>(claim.spans||[]).map(s=>({...s,index,verdict:claim.verdict}))).sort((a,b)=>a.start-b.start);
+  let spans=run.custom.claims.flatMap((claim,index)=>(claim.spans||[]).map(s=>({...s,index,verdict:claim.verdict}))).sort((a,b)=>a.start-b.start);
+  const choice=run.custom.safe_answer?.unsupported_choice;
+  if(choice){
+    const index=run.custom.claims.findIndex(c=>c.start<=choice.start && c.end>=choice.end);
+    spans=spans.filter(s=>s.end<=choice.start || s.start>=choice.end);
+    spans.push({...choice,index,verdict:'flagged'});
+    spans.sort((a,b)=>a.start-b.start);
+  }
   const characters=Array.from(run.draft);
   let offset=0, html='';
   for (const span of spans) {
@@ -119,26 +128,28 @@ renderTurn = function(turn) {
   if (!turn.live) return demoRenderTurn(turn);
   const run = turn.run;
   const text = turn.progress || run?.error?.message || '';
-  const fixed=turn.view==='fixed';
-  const tabs=run?.draft ? '<div class="tabs" role="group" aria-label="Answer version"><button data-live-view="original" aria-pressed="'+!fixed+'">Original Answer</button><button data-live-view="fixed" aria-pressed="'+fixed+'">After Repair</button></div>' : '';
-  let answer=run?.draft ? renderedDraft(run,turn.view) : '';
-
   const repaired=run?.custom?.claims?.filter(c=>c.repair?.status==='accepted').length || 0;
+  const hasRevision=run?.review?.status==='completed' || !!run?.custom?.safe_answer || repaired>0;
+  const fixed=turn.view==='fixed' && hasRevision;
+  const tabs=run?.draft && hasRevision ? '<div class="tabs" role="group" aria-label="Answer version"><button data-live-view="original" aria-pressed="'+!fixed+'">Original Answer</button><button data-live-view="fixed" aria-pressed="'+fixed+'">'+(run.review?'After Recheck':'After Repair')+'</button></div>' : '';
+  let answer=run?.draft ? renderedDraft(run,fixed?'fixed':'original') : '';
   return '<article class="turn" data-turn="' + turn.id + '"><div class="question"><small>You</small>' +
     escapeHtml(turn.question) + '</div><div class="answer"><div class="answer-top"><h2>Document answer</h2>' +
-    '<span class="demo">'+(run?.custom?.status==='completed'?'Custom model results':'Processing')+'</span></div>'+tabs+'<div class="answer-content">' +
+    '<span class="demo">'+(run?.custom?.status==='completed'?'Custom model results':run?.review?.status==='completed'?'Experimental verifier + local recheck':'Processing')+'</span></div>'+tabs+'<div class="answer-content">' +
     (run?.draft ? '<div style="white-space:pre-wrap" lang="' + run.answer_language + '">' + answer + '</div>' :
       '<div role="status">' + escapeHtml(text) + (turn.progress?'<progress aria-label="Answer processing" max="5" value="'+(turn.completedStages||0)+'" style="display:block;width:100%;margin-top:12px;accent-color:#7360ee"></progress><small>'+(turn.completedStages||0)+' / 5 stages completed. '+Math.floor((Date.now()-turn.started)/1000)+' seconds elapsed</small>':'')+'</div>') +
-    (run?.draft && fixed ? '<p class="small">'+(repaired?repaired+' correction(s) accepted.':run.custom?.claims?.some(c=>c.verdict!=='supported')?'Repair unresolved: no supported replacement was established.':'No edits proposed.')+'</p>' : '') +
+    (run?.draft && fixed ? '<p class="small">'+(run.review?'Rechecked with cited passages; verifier suggestions are experimental.':run.custom?.safe_answer?'The cited sources conflict, so no single value is asserted.':repaired+' correction(s) accepted.')+'</p>' : '') +
     (run?.invalid_citations?.length ? '<p class="notice">The draft contains unavailable source numbers: ' + run.invalid_citations.join(', ') + '.</p>' : '') +
     (run?.language_warning ? '<p class="notice">'+escapeHtml(run.language_warning)+'</p>' : '') +
     (run?.finish_reason === 'MAX_TOKENS' ? '<p class="notice">Answer incomplete: the model reached its configured length limit.</p>' : '') +
+    (run?.review?.recheck_finish_reason === 'MAX_TOKENS' ? '<p class="notice">Recheck incomplete: the local model reached its length limit.</p>' : '') +
+    (run?.review?.message ? '<p class="notice">'+escapeHtml(run.review.message)+'</p>' : '') +
     (run?.passages?.length ? '<p class="small">Retrieved sources: ' + run.passages.map(p =>
       '<button class="cite" data-live-citation="' + p.citation + '">[' + p.citation + ']</button>').join(' ') +
       '</p><button class="text-btn" data-live-evidence>Inspect retrieved passages</button>' : '') +
     (run?.custom?.status === 'not_ready' ? '<p class="notice">Custom engine not ready: '+escapeHtml(run.custom.problems.join('; '))+'. Original draft retained.</p>' : '') +
     (run ? '<p class="small">Saved · ' + escapeHtml(run.settings.model) + ' · Answer: ' +
-      escapeHtml(run.answer_language) + (run.custom?.status==='completed' ? ' · Custom results available in evidence panel.' : ' · No hallucination verification or repair applied.')+'</p>' : '') +
+      escapeHtml(run.answer_language) + (run.custom?.status==='completed' ? ' · Custom results available in evidence panel.' : run.review?.status==='completed' ? ' · Experimental verifier and local recheck applied; accuracy unproven.' : ' · No hallucination verification or repair applied.')+'</p>' : '') +
     '</div></div></article>';
 };
 
@@ -151,8 +162,13 @@ renderEvidence = function() {
       '</strong><p class="small">Page ' + p.page + ' · cosine ' + p.score.toFixed(3) + '</p><blockquote>' + escapeHtml(p.text) +
       '</blockquote><button class="text-btn" data-live-citation="' + p.citation + '" data-live-turn="' + turn.id + '">Open source page</button></div>').join('');
   if (turn.run?.custom?.status==='completed') $('details').innerHTML += turn.run.custom.claims.map(c=>
-    '<div class="source"><strong>'+escapeHtml(c.verdict)+'</strong><p>'+escapeHtml(c.text)+'</p><p>Repair: '+escapeHtml(c.repair?.status||'unresolved')+'</p>'+
-    (c.repair?.text?'<p>'+escapeHtml(c.repair.text)+'</p>':'')+'</div>').join('');
+    '<div class="source evidence-card '+escapeHtml(c.verdict)+'"><span class="verdict '+escapeHtml(c.verdict)+'">'+escapeHtml(c.verdict)+'</span><p>'+escapeHtml(c.text)+'</p><p class="small">Correction: '+escapeHtml(c.repair?.status==='accepted'?'verified replacement':c.repair?.status==='not_needed'?'not needed':'no supported replacement')+'</p>'+
+    (c.repair?.text?'<p>'+escapeHtml(c.repair.text)+'</p>':'')+
+    (c.repair?.reason?'<p class="small">'+escapeHtml(c.repair.reason)+'</p>':'')+'</div>').join('');
+  if (turn.run?.custom?.safe_answer) $('details').innerHTML += '<div class="source evidence-card insufficient"><span class="verdict insufficient">Conflicting evidence</span><p>The original answer selected one value. The source lists both values without resolving the conflict.</p></div>'+
+    '<div class="source evidence-card supported" data-turn="'+turn.id+'"><span class="verdict supported">Evidence-grounded response</span><p lang="'+escapeHtml(turn.run.answer_language)+'">'+citationButtons(turn.run.custom.safe_answer.text,turn.run)+'</p></div>';
+  if (turn.run?.review?.verifier_claims) $('details').innerHTML += '<p class="small">Experimental verifier flags (not factual verdicts):</p>'+turn.run.review.verifier_claims.map(c=>
+    '<div class="source evidence-card '+escapeHtml(c.verdict)+'"><span class="verdict '+escapeHtml(c.verdict)+'">'+escapeHtml(c.verdict)+'</span><p>'+escapeHtml(c.text)+'</p><p class="small">Confidence '+Number(c.confidence).toFixed(2)+'</p></div>').join('');
 };
 
 async function openSource(page, excerpt) {

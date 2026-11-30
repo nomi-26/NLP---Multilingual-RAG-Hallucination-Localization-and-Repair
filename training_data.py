@@ -19,7 +19,7 @@ def reviewed(split):
             if split=='test' and not r['independent_review']:raise ValueError('Independent held-out review required')
             yield r
 
-def examples(task,stage,split,smoke=False,limit=None):
+def examples(task,stage,split,smoke=False,limit=None,allow_synthetic=False):
     output=[]
     def add(r):
         output.append(r)
@@ -44,16 +44,21 @@ def examples(task,stage,split,smoke=False,limit=None):
                     'spans':raw['labels'],'source_id':r['source_group'],'origin':'official_ragtruth'}):break
         for r in reviewed(split):
             output.append({'evidence':r['evidence'],'claim':r['claim'],'spans':r['spans'],'source_id':r['source_id'],'origin':'human_reviewed'})
+        if allow_synthetic:
+            for r in lines(ROOT/'data/review/candidates.jsonl'):
+                if r['split']==split:
+                    output.append({'evidence':r['evidence'],'claim':r['claim'],'spans':r['proposed_spans'],
+                        'source_id':r['source_id'],'origin':'synthetic_unreviewed'})
     else:
         for r in reviewed(split):
             output.append({'evidence':r['evidence'],'claim':r['claim'],'label':VERDICT_LABELS[r['verdict']],
                 'target':r['repair_target'],'source_id':r['source_id'],'origin':'human_reviewed'})
-        if smoke and not output:
+        if (smoke and not output) or allow_synthetic:
             for r in lines(ROOT/'data/review/candidates.jsonl'):
                 if r['split']!=split:continue
                 output.append({'evidence':r['evidence'],'claim':r['claim'],'label':VERDICT_LABELS[r['proposed_verdict']],
                     'target':r['proposed_correction'] or ('UNRESOLVED' if r['proposed_verdict']!='supported' else r['claim']),
-                    'source_id':r['source_id'],'origin':'unreviewed_SMOKE_ONLY'})
+                    'source_id':r['source_id'],'origin':'synthetic_unreviewed' if allow_synthetic else 'unreviewed_SMOKE_ONLY'})
                 if limit and len(output)>=limit:break
     if not output:raise ValueError(f'No eligible {split} examples for {task}/{stage}. Import reviewed data first.')
     return output[:limit] if limit else output

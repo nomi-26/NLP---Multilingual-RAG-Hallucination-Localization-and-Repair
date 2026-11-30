@@ -1,6 +1,12 @@
 .venv/
 __pycache__/
-data/
+/data/*
+!/data/review/
+/data/review/*
+!/data/review/candidates.jsonl
+!/data/review/reviewed.jsonl
+!/data/review/review_sheet.csv
+!/data/review/source_splits.json
 logs/
 *.pyc
 .env

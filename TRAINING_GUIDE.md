@@ -52,12 +52,16 @@ activation checkpointing, sequence length 512, with these maximum schedules:
 
 | Stage | Epochs | Batch | Learning rate |
 |---|---:|---:|---:|
-| Kannada NLI verifier | 1 | 8 | 2e-5 |
+| Kannada NLI verifier | 1 bounded 12,000-row subset (1,500 updates) | 8 | 2e-5 |
 | Reviewed claim adaptation | 10 | 4 | 2e-5 |
 | English/Kannada localizer | 3 | 4 | 2e-5 |
 | Reviewed repair pairs | 15 | 2 | 3e-4 |
 
-These are starting settings, not a claim of optimal accuracy. Validation-loss
+The full Kannada NLI train file contains 392,567 rows and would require about
+49,071 updates at batch size 8. The notebook deliberately uses 12,000 rows on a
+free T4 and prints progress every 25 updates. If the earlier unbounded run saved
+a complete checkpoint in Drive, the bounded run initializes from its model
+weights with a fresh optimizer. These are starting settings, not a claim of optimal accuracy. Validation-loss
 selection and patience 3 prevent automatically choosing the last epoch. Data is
 source-separated; official test sets remain untouched. Test labels never select
 checkpoints. If memory fails, restart that task with batch 1 in a NEW output folder.

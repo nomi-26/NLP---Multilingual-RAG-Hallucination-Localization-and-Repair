@@ -29,16 +29,56 @@ with sync_playwright() as p:
     start=fixture['draft'].index('8');fixture['custom']['claims'][0]['spans']=[{'start':start,'end':start+1,'text':'8'}]
     pending[0].fulfill(status=200,content_type='application/json',body=json.dumps(fixture))
     page.wait_for_selector('#turns .span.contradicted')
+    assert page.locator('#details .verdict.contradicted').count()>=1
     page.locator('[data-live-view="fixed"]').click()
     assert '6 PM' in page.locator('#turns .span.supported').inner_text()
+    # An insufficient Hindi choice receives a distinct, cited abstention.
+    page.locator('#query').fill('How many observations: 1,248 or 1,284?');page.locator('#send').click()
+    for _ in range(40):
+        if len(pending)>1:break
+        page.wait_for_timeout(100)
+    assert len(pending)>1
+    conflict={'id':'conflict-fixture','settings':{'model':'explicit test fixture'},'answer_language':'hi',
+        'draft':'1,248। [1]','passages':[{'citation':1,'name':'test.pdf','page':8,'score':0.4,'text':'Conflicting totals: 1,248 and 1,284.'}],
+        'custom':{'status':'completed','experimental':True,'claims':[{'text':'1,248।','start':0,'end':6,
+            'verdict':'insufficient','spans':[{'start':0,'end':6,'text':'1,248।'}],
+            'repair':{'status':'unresolved'}}],
+            'safe_answer':{'text':'स्रोतों में विरोधाभास है: एक में 1,248 और दूसरे में 1,284 दिया गया है। सही संख्या तय नहीं की जा सकती [1]।',
+                'kind':'source_conflict_abstention','unsupported_choice':{'text':'1,248','start':0,'end':5},'citation':1}}}
+    pending[1].fulfill(status=200,content_type='application/json',body=json.dumps(conflict,ensure_ascii=False))
+    last=page.locator('#turns .turn').last
+    last.locator('.span.flagged').wait_for()
+    assert last.locator('.span.flagged').inner_text()=='1,248'
+    last.locator('[data-live-view="fixed"]').click()
+    assert '1,284' in last.locator('.span.supported').inner_text()
+    assert '1,284' not in last.locator('.span.flagged').all_inner_texts()
+    assert page.locator('#details .verdict.insufficient').count()>=1
+    assert page.locator('#details .verdict.supported').count()>=1
+    light=page.locator('#details .evidence-card.insufficient').first.evaluate('(el) => getComputedStyle(el).backgroundColor')
+    page.locator('.app-header .theme-toggle').click()
+    dark=page.locator('#details .evidence-card.insufficient').first.evaluate('(el) => getComputedStyle(el).backgroundColor')
+    assert light!=dark,(light,dark)
+    page.locator('#query').fill('Unresolved fixture question');page.locator('#send').click()
+    for _ in range(40):
+        if len(pending)>2:break
+        page.wait_for_timeout(100)
+    assert len(pending)>2
+    unresolved={'id':'unresolved-fixture','settings':{'model':'explicit test fixture'},'answer_language':'en',
+        'draft':'Unknown value.','passages':[],'custom':{'status':'completed','claims':[{'text':'Unknown value.',
+            'start':0,'end':14,'verdict':'insufficient','spans':[],'repair':{'status':'unresolved'}}]}}
+    pending[2].fulfill(status=200,content_type='application/json',body=json.dumps(unresolved))
+    last=page.locator('#turns .turn').last
+    last.locator('.answer-content').wait_for()
+    page.wait_for_function('document.querySelectorAll("#turns .turn")[2]?.textContent.includes("Unknown value.")')
+    assert last.locator('[data-live-view]').count()==0
     assert page.locator('[data-repair-demo]').count()==0
     page.screenshot(path=str(ROOT/'data/reports/repair-ui.png'))
     assert 'Similarity is not a factuality verdict' not in page.locator('body').inner_text()
     assert page.locator('#engine-status').get_attribute('class')=='small'
-    page.reload();page.wait_for_function("document.querySelector('#engine-status').textContent.includes('CPU pilot')")
+    page.reload();page.wait_for_function("document.querySelector('#engine-status').textContent.includes('trained, evaluation pending')")
     assert page.locator('#turns .turn').count()==0
     assert not errors,errors
     browser.close()
-report={'model_response':'fixture, not evidence of model quality','checks':['processing bar and elapsed time','original/repair controls','red localized span','green accepted repair','injection UI absent','no repeated yellow model notices','session reload clears chat'],'javascript_errors':errors}
+report={'model_response':'fixture, not evidence of model quality','checks':['processing bar and elapsed time','original/repair controls','red localized span','green accepted repair','Hindi conflicting-answer red number and green abstention','unresolved answers have no duplicate repair tab','evidence badges in light and dark modes','injection UI absent','no repeated yellow model notices','session reload clears chat'],'javascript_errors':errors}
 (ROOT/'data/reports/repair_ui_tests.json').write_text(json.dumps(report,indent=2))
 print(json.dumps(report,indent=2))
