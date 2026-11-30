@@ -1,0 +1,17 @@
+Supported by the PDF
+1. What air sensor model did the project use, and what accuracy does the document report?
+2. What was the reported treated-minus-reference air temperature difference at Cedar Walk and Market Steps?
+3. What shade factor was listed for the Cedar Walk shade cloth, and how was it determined?
+4. When was the Market Steps canopy logged as operational?
+Conflicting or unclear records
+5. How many paired hourly observations were retained: 1,248 or 1,284?
+6. Was the Fenway roof coating applied in one coat or completed in two passes?
+7. What was the final pilot cost? Compare the listed items with the draft budget total.
+8. How many sensor devices were actually used, including the two loan units?
+Answers the PDF does not establish
+9. What are the exact GPS coordinates of the three sites?
+10. What brand and thickness was the Fenway roof coating?
+11. Did the pilot reduce heat-related illness?
+12. Who approved the final public release?
+13. Did the interventions cause citywide cooling?
+14. How many unique riders preferred the Market Steps canopy?
