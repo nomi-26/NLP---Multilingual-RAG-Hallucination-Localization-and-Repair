@@ -10,6 +10,7 @@ import time
 from runtime_resources import MODEL_LOCK
 import generation
 import quantized_generation
+from claim_grounding import answerability
 
 ROOT=Path(__file__).resolve().parent
 MODELDIR=ROOT/'data/models/custom'
@@ -86,8 +87,15 @@ def status():
 
 def split_claims(draft):
     # Preserve exact offsets in the ORIGINAL draft; no reconstructed sentence text.
-    return [{'text':m.group(),'start':m.start(),'end':m.end()} for m in
-        re.finditer(r'[^.!?।\n]+(?:[.!?।]+|$)',draft) if m.group().strip()]
+    claims=[];start=0
+    # A decimal point has a digit after it, so it cannot be a sentence boundary.
+    # Keep a trailing citation with its sentence (for example: "1,248। [1]").
+    for match in re.finditer(r'[.!?।](?:\s*\[\d+\])*(?=\s|$)|\n+',draft):
+        end=match.end();piece=draft[start:end]
+        if piece.strip():claims.append({'text':piece,'start':start,'end':end})
+        start=end
+    if draft[start:].strip():claims.append({'text':draft[start:],'start':start,'end':len(draft)})
+    return claims
 
 def conflicting_choice_answer(run,claims):
     """Abstain when a draft picks one number from an explicit source conflict.
@@ -128,7 +136,9 @@ def apply_custom(store,run,progress=None):
     if progress:progress(2,'Checking claims')
     with MODEL_LOCK:
         for claim in claims:
-            claim['passages']=store.retrieve(claim['text'],run['scope'],generation.config()['top_k'])
+            retrieved=store.retrieve(claim['text'],run['scope'],generation.config()['top_k'])
+            claim['passages']=list({p['chunk_id']:p for p in [*run['passages'],*retrieved]}.values())
+            claim['question']=run['question']
             claim['evidence']='\n\n'.join(p['text'] for p in claim['passages'])
         store.embedder.unload()
         evidence_seconds=time.perf_counter()-timing_start
@@ -153,6 +163,7 @@ def apply_custom(store,run,progress=None):
         result=json.loads(completed.stdout)
         run['custom']={'status':'completed','claims':result,'repair_cycles':1,'experimental':availability.get('experimental',False),'warnings':availability.get('warnings',[]),
             'timings':{'claim_retrieval_seconds':evidence_seconds,'model_inference_seconds':time.perf_counter()-inference_start,'claim_count':len(claims)}}
+        run['custom']['answerability']=answerability(run['question'],run['passages'],result)
         if safe_answer:=conflicting_choice_answer(run,result):
             run['custom']['safe_answer']=safe_answer
         with store.db() as db:

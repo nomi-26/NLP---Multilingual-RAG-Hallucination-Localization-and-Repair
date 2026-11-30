@@ -1,12 +1,12 @@
 {
   "format": 1,
-  "release_url": "https://github.com/nomi-26/NLP---Multilingual-RAG-Hallucination-Localization-and-Repair/releases/download/models-v1",
+  "distribution": "git-lfs",
   "archives": [
     {
       "task": "verifier",
       "name": "claimcheck-verifier.zip",
-      "bytes": 1129309867,
-      "sha256": "844b1fb564c2a9b9ecedf03d391a3cfb2a02b88ad9e7520386e3e00d74dc4400",
+      "bytes": 761169986,
+      "sha256": "fd1a6064b43a253d20d92437b4ac3b1d8d629413456a8351beeb40ce00940142",
       "files": [
         {
           "path": "custom/verifier/config.json",
@@ -43,8 +43,8 @@
     {
       "task": "localizer",
       "name": "claimcheck-localizer.zip",
-      "bytes": 1126947246,
-      "sha256": "ccadc86da02515882b756fc5d973b1ace8f257cb7fde11ce2a52ba5126c2a508",
+      "bytes": 770282926,
+      "sha256": "37e11beca4040dcb717596f3e6e3c072201406270b9284c0411d5ac81a1c6fa0",
       "files": [
         {
           "path": "custom/localizer/config.json",
@@ -81,8 +81,8 @@
     {
       "task": "repair",
       "name": "claimcheck-repair.zip",
-      "bytes": 1217085318,
-      "sha256": "4e11c41d295971e2a76f869f7f680618fbc2796b8093cdfe5603520f205b07e4",
+      "bytes": 876442340,
+      "sha256": "0c96804c0c1d9e1577fec20fa75d90653b3221912502e406d59c9e16f42db6cb",
       "files": [
         {
           "path": "custom/repair/config.json",

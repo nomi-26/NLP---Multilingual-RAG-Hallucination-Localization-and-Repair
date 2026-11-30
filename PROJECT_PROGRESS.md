@@ -86,9 +86,10 @@ Project .venv Python 3.14.6. No Docker, Node.js or paid provider required.
 ## Run / handoff
 Open http://127.0.0.1:8000/ . Restart from project PowerShell:
 `.\.venv\Scripts\python.exe scripts/start_local_app.py`
-Source-only GitHub handoff: data/exports/claimcheck-source.zip, generated with
-scripts/package_source.py. Setup: README.md. Private .env, uploads, weights,
-SQLite/Chroma, logs and .venv are ignored. Older progress history is in data/backups.
+Source-only handoff: data/exports/claimcheck-source.zip, generated with
+scripts/package_source.py. Setup: README.md. Private .env, uploads,
+SQLite/Chroma, logs and .venv are ignored. Custom model archives are now
+allowlisted under Git LFS as described below. Older history is in data/backups.
 
 Earlier resumed-session verification: nine backend tests, five data/input tests, tiny real XLM-R best-checkpoint/resume test, real worker lifecycle/vector checks all passed. After restart, dashboard and health HTTP 200; actual scoped API retrieval returned two passages from the selected uploaded test corpus. The later Colab installation is described below; repair-v2 candidate remains excluded.
 
@@ -112,24 +113,18 @@ Earlier resumed-session verification: nine backend tests, five data/input tests,
   and HTTP checks above ran directly instead.
 
 ## 2026-11-30 GitHub restore preparation
-- `.gitignore` now allows four small `data/review/` source files; all other
-  data, including weights, raw downloads, uploads, SQLite, Chroma and ZIPs,
-  remains ignored. README documents fresh clone and release setup.
+- `.gitignore` allows four small `data/review/` files; other data was ignored
+  in the initial release-asset plan, later superseded by Git LFS below.
 - Created `setup.ps1`, model packaging/restore scripts, and `model-release.json`.
-  The validated verifier/localizer/repair archives are under
-  `data/exports/model-release/`, each about 1.1-1.2 GB and under 2 GiB.
-  Their SHA-256 hashes and file hashes are recorded in the tracked manifest.
+  The original uncompressed release archives were later replaced by the
+  compressed LFS archives listed below.
 - Tested complete local archive verification and installed-model skip path;
   two fixture tests passed for extraction and path traversal rejection.
   `setup.ps1` parsed successfully, and the source ZIP includes the review
   records, setup script and release manifest. `git diff --check` found no
   whitespace errors.
-- The model assets are **not yet published** to GitHub Releases. A fresh clone
-  cannot download them until the three assets are uploaded under tag `models-v1`.
-  The combined `data/exports/claimcheck-models.zip` has since been replaced
-  locally and its verifier entry now has 1,112,208,084 bytes and 201 tensors.
-  It is too large to upload as a single GitHub Release asset; use the three
-  task archives.
+- The combined `data/exports/claimcheck-models.zip` has since been replaced
+  locally and its verifier entry has 1,112,208,084 bytes and 201 tensors.
 
 ## 2026-11-30 conflicting-answer UI fix
 - Saved real Hindi run answered `1,248` alone to a question offering `1,248`
@@ -151,3 +146,60 @@ Earlier resumed-session verification: nine backend tests, five data/input tests,
   changes, no duplicate tab, evidence colors, and no JS errors. Browser tests
   are UI fixtures, not evidence of live model accuracy. No new live Qwen call
   was made for this change; user will test the app.
+
+## 2026-11-30 clone-ready model packaging
+- Replaced the separate GitHub Release requirement with three compressed Git
+  LFS archives under `data/exports/model-release/` (761,169,986 / 770,282,926 /
+  876,442,340 bytes for verifier/localizer/repair). `.gitattributes` marks each
+  as LFS; `.gitignore` allowlists only these ZIPs and the four review records.
+  Other data, uploads, SQLite/Chroma, raw files, caches and secrets stay ignored.
+- `model-release.json` records SHA-256 checksums; all three actual archives
+  matched. `restore_one` verified each archive against the installed model
+  files. Fixture extraction/path-safety tests passed (2), Python compiled, and
+  `setup.ps1` parsed. `git check-attr filter` reported `lfs` for all three.
+- `setup.ps1` pulls the LFS archives, restores custom models, downloads pinned
+  BGE-M3/Qwen/runtime from upstream, and starts the app. README gives one clone
+  and one setup command. No new full clean clone was run yet.
+- **Still needed for a future clone:** commit and push `.gitattributes`, the
+  three ZIPs, updated manifest, setup/docs/code. This session has not committed
+  or pushed, and GitHub LFS bandwidth is finite. No paid service enabled.
+
+## 2026-11-30 answer classification and repair gating
+- `sample/question.txt` has supported, conflicting/unclear, and not-established
+  question groups. A saved Hindi supported answer with `-0.8` and `-0.3` was
+  previously split at decimal points into three malformed claims. Sentence
+  splitting now preserves decimals and trailing citations.
+- The trained verifier still gave roughly 0.344 confidence and `insufficient`
+  on all three saved real drafts. A conservative evidence check now retains the
+  raw `model_verdict`, promotes exact ordered values or explicitly sourced
+  abstentions, and records the reason. Answerability is separate from literal
+  claim correctness: supported green, conflicting amber, not established red.
+  Missing evidence is called `not_established`, never falsely `contradicted`.
+- Localizer and mT5 are skipped for supported claims and appropriate abstentions.
+  An unresolved numeric source conflict takes the existing cited abstention
+  path. Internal repair failure reasons stay in saved data but are no longer
+  displayed in the evidence panel.
+- Tested installed verifier on three saved real drafts and PDF passages:
+  temperature difference → supported, paired observation conflict →
+  insufficient, final public release approver → not established. All had
+  repair `not_needed` after grounding. Four category unit tests and three
+  conflict tests passed. Browser fixture test passed for five visible stages,
+  answer/evidence colors, no duplicate repair tab, hidden internal repair
+  failure text, and no JS errors. These are replay and fixture tests; no new
+  live Qwen generation or independent held-out accuracy evaluation was run.
+
+## 2026-11-30 code-only Git push recovery
+- User's push of two unpushed commits was blocked by slow/interrupted Git LFS
+  uploads; `origin/main` was at `bdbb8f3`. A soft reset moved local `main` back
+  to that base while preserving all code changes and local model ZIPs.
+- The three model ZIPs are now ignored and absent from the Git index. The local
+  files under `data/exports/model-release/` remain available for future LFS.
+  `.gitattributes` stays in source so a later force-add still uses LFS.
+- `setup.ps1` and README now state that a fresh clone is code-only: dashboard
+  and indexing can run, custom questions require locally restored models. This
+  is a temporary distribution limitation until model assets are uploaded.
+- Completed: replaced the two unpushed commits with one code-only commit, with
+  no model ZIP paths or LFS objects in its tree. `git lfs prune` removed six
+  unreferenced cache objects (5.9 GB); the local ZIP backups and installed
+  models remain. The code-only commit is one ahead of `origin/main` and has
+  not been pushed. Next command: `git push -u origin main` when DNS works.

@@ -15,12 +15,13 @@ with sync_playwright() as p:
     assert 'still indexing' not in page.locator('#document-status').inner_text()
     page.locator('#query').fill('Fixture question: closing time?');page.locator('#send').click()
     page.wait_for_selector('progress[aria-label="Answer processing"]')
+    assert page.locator('#turns .live-stages li').count()==5
     page.wait_for_timeout(1200)
     assert 'seconds elapsed' in page.locator('#turns').inner_text()
     assert page.locator('progress[aria-label="Answer processing"]').get_attribute('value')=='2'
     fixture={'id':'ui-fixture','settings':{'model':'explicit test fixture'},'answer_language':'en',
         'draft':'The library closes at 8 PM.','passages':[],
-        'custom':{'status':'completed','experimental':True,'claims':[{
+        'custom':{'status':'completed','experimental':True,'answerability':{'verdict':'contradicted','label':'Contradicted by the PDF','reason':'The source gives another time.'},'claims':[{
             'text':'The library closes at 8 PM.','start':0,'end':27,'verdict':'contradicted',
             'spans':[{'start':22,'end':23,'text':'8'}],
             'repair':{'status':'accepted','text':'The library closes at 6 PM.'}}]}}
@@ -40,7 +41,7 @@ with sync_playwright() as p:
     assert len(pending)>1
     conflict={'id':'conflict-fixture','settings':{'model':'explicit test fixture'},'answer_language':'hi',
         'draft':'1,248। [1]','passages':[{'citation':1,'name':'test.pdf','page':8,'score':0.4,'text':'Conflicting totals: 1,248 and 1,284.'}],
-        'custom':{'status':'completed','experimental':True,'claims':[{'text':'1,248।','start':0,'end':6,
+        'custom':{'status':'completed','experimental':True,'answerability':{'verdict':'insufficient','label':'Conflicting records','reason':'Two totals appear.'},'claims':[{'text':'1,248।','start':0,'end':6,
             'verdict':'insufficient','spans':[{'start':0,'end':6,'text':'1,248।'}],
             'repair':{'status':'unresolved'}}],
             'safe_answer':{'text':'स्रोतों में विरोधाभास है: एक में 1,248 और दूसरे में 1,284 दिया गया है। सही संख्या तय नहीं की जा सकती [1]।',
@@ -64,12 +65,30 @@ with sync_playwright() as p:
         page.wait_for_timeout(100)
     assert len(pending)>2
     unresolved={'id':'unresolved-fixture','settings':{'model':'explicit test fixture'},'answer_language':'en',
-        'draft':'Unknown value.','passages':[],'custom':{'status':'completed','claims':[{'text':'Unknown value.',
-            'start':0,'end':14,'verdict':'insufficient','spans':[],'repair':{'status':'unresolved'}}]}}
+        'draft':'Unknown value.','passages':[],'custom':{'status':'completed','answerability':{'verdict':'not_established','label':'Not established in the PDF','reason':'No answer is recorded.'},'claims':[{'text':'Unknown value.',
+            'start':0,'end':14,'verdict':'insufficient','requires_repair':True,'spans':[],'repair':{'status':'unresolved','reason':'The repair model did not produce a usable supported correction.'}}]}}
     pending[2].fulfill(status=200,content_type='application/json',body=json.dumps(unresolved))
     last=page.locator('#turns .turn').last
     last.locator('.answer-content').wait_for()
     page.wait_for_function('document.querySelectorAll("#turns .turn")[2]?.textContent.includes("Unknown value.")')
+    assert last.locator('[data-live-view]').count()==0
+    assert last.locator('.span.flagged').count()==1
+    assert page.locator('#details .verdict.not_established').count()==1
+    assert 'The repair model did not produce' not in page.locator('body').inner_text()
+    page.locator('#query').fill('Supported fixture question');page.locator('#send').click()
+    for _ in range(40):
+        if len(pending)>3:break
+        page.wait_for_timeout(100)
+    assert len(pending)>3
+    supported={'id':'supported-fixture','settings':{'model':'explicit test fixture'},'answer_language':'en',
+        'draft':'The difference was -0.8 °C [1].','passages':[],
+        'custom':{'status':'completed','answerability':{'verdict':'supported','label':'Supported by the PDF','reason':'The values appear in the source.'},
+            'claims':[{'text':'The difference was -0.8 °C [1].','start':0,'end':30,
+                       'verdict':'supported','requires_repair':False,'spans':[],'repair':{'status':'not_needed'}}]}}
+    pending[3].fulfill(status=200,content_type='application/json',body=json.dumps(supported))
+    last=page.locator('#turns .turn').last
+    last.locator('.span.supported').wait_for()
+    assert page.locator('#details .verdict.supported').count()>=1
     assert last.locator('[data-live-view]').count()==0
     assert page.locator('[data-repair-demo]').count()==0
     page.screenshot(path=str(ROOT/'data/reports/repair-ui.png'))
@@ -79,6 +98,6 @@ with sync_playwright() as p:
     assert page.locator('#turns .turn').count()==0
     assert not errors,errors
     browser.close()
-report={'model_response':'fixture, not evidence of model quality','checks':['processing bar and elapsed time','original/repair controls','red localized span','green accepted repair','Hindi conflicting-answer red number and green abstention','unresolved answers have no duplicate repair tab','evidence badges in light and dark modes','injection UI absent','no repeated yellow model notices','session reload clears chat'],'javascript_errors':errors}
+report={'model_response':'fixture, not evidence of model quality','checks':['five visible progress stages','original/repair controls','supported answer green','contradicted answer red','conflict status amber','unsupported status red','no internal repair failure message','unresolved answers have no duplicate repair tab','evidence badges in light and dark modes','session reload clears chat'],'javascript_errors':errors}
 (ROOT/'data/reports/repair_ui_tests.json').write_text(json.dumps(report,indent=2))
 print(json.dumps(report,indent=2))

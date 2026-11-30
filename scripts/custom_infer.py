@@ -10,6 +10,7 @@ ROOT=Path(__file__).resolve().parents[1];sys.path.insert(0,str(ROOT))
 import torch
 from transformers import AutoTokenizer,AutoModelForSequenceClassification,AutoModelForTokenClassification,AutoModelForSeq2SeqLM
 from model_inputs import repair_input,INPUT_REVISION
+from claim_grounding import refine_claim
 torch.set_num_threads(2)
 
 def classify(claims,path):
@@ -28,10 +29,15 @@ def infer(claims,directory,progress_path=None):
     paths={task:Path(directory[task]) for task in directory} if isinstance(directory,dict) else {task:Path(directory)/task for task in ('verifier','localizer','repair')}
     progress(2,'Checking claims')
     claims=classify(claims,paths['verifier'])
-    progress(3,'Locating error spans')
-    tokenizer=AutoTokenizer.from_pretrained(paths['localizer'],local_files_only=True)
-    model=AutoModelForTokenClassification.from_pretrained(paths['localizer'],local_files_only=True).eval()
-    for claim in claims:
+    for claim in claims:refine_claim(claim)
+    progress(3,'Checking whether localization is needed')
+    targets=[claim for claim in claims if claim['requires_repair'] and claim['evidence'].strip()]
+    for claim in claims:claim['spans']=[]
+    if targets:
+        progress(3,'Locating flagged spans')
+        tokenizer=AutoTokenizer.from_pretrained(paths['localizer'],local_files_only=True)
+        model=AutoModelForTokenClassification.from_pretrained(paths['localizer'],local_files_only=True).eval()
+    for claim in targets:
         enc=tokenizer(claim['text'],max_length=256,stride=32,truncation=True,return_offsets_mapping=True,return_overflowing_tokens=True)
         spans=[]
         for i,offsets in enumerate(enc['offset_mapping']):
@@ -44,18 +50,19 @@ def infer(claims,directory,progress_path=None):
             if merged and a<=merged[-1][1]:merged[-1]=(merged[-1][0],max(b,merged[-1][1]))
             else:merged.append((a,b))
         claim['spans']=[{'start':a+claim.get('start',0),'end':b+claim.get('start',0),'text':claim['text'][a:b]} for a,b in merged]
-    del model;gc.collect()
+    if targets:del model;gc.collect()
+    for claim in claims:claim['repair']={'status':'unresolved' if claim in targets else 'not_needed'}
+    if not targets:
+        progress(4,'No correction needed')
+        return claims
     progress(4,'Repairing and rechecking')
-    for claim in claims:claim['repair']={'status':'not_needed' if claim['verdict']=='supported' else 'unresolved'}
-    if all(c['verdict']=='supported' or not c['evidence'].strip() for c in claims):return claims
     tokenizer=AutoTokenizer.from_pretrained(paths['repair'],local_files_only=True)
     model=AutoModelForSeq2SeqLM.from_pretrained(paths['repair'],local_files_only=True).eval()
     manifest_path=paths['repair']/'training_manifest.json'
     metadata=json.loads(manifest_path.read_text(encoding='utf-8')) if manifest_path.exists() else {}
     proposals=[]
     for i,claim in enumerate(claims):
-        claim['repair']={'status':'not_needed' if claim['verdict']=='supported' else 'unresolved'}
-        if claim['verdict']=='supported' or not claim['evidence'].strip():continue
+        if claim not in targets:continue
         if metadata.get('input_revision')==INPUT_REVISION:
             inp=repair_input(tokenizer,claim['evidence'],claim['text'],256,return_tensors='pt')
         else:

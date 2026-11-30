@@ -16,7 +16,7 @@ class ModelReleaseTest(unittest.TestCase):
             archive = root / 'model.zip'
             name = 'custom/verifier/config.json'
             payload = b'{"model_type":"xlm-roberta"}'
-            with zipfile.ZipFile(archive, 'w') as bundle:
+            with zipfile.ZipFile(archive, 'w', compression=zipfile.ZIP_DEFLATED) as bundle:
                 bundle.writestr(name, payload)
             spec = {'task': 'verifier', 'sha256': restore.sha256(archive),
                     'files': [{'path': name, 'bytes': len(payload),

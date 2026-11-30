@@ -85,11 +85,11 @@ def restore_one(spec: dict, archive: Path) -> None:
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--asset-dir', type=Path, default=ROOT / 'data/exports/model-release')
-    parser.add_argument('--release-url', help='Override GitHub Release download base URL')
+    parser.add_argument('--release-url', help='Optional alternate download URL for model assets')
     parser.add_argument('--offline', action='store_true', help='Use only archives already in asset-dir')
     args = parser.parse_args()
     manifest = json.loads(MANIFEST.read_text(encoding='utf-8'))
-    base_url = (args.release_url or manifest['release_url']).rstrip('/')
+    base_url = (args.release_url or manifest.get('release_url') or '').rstrip('/')
     for spec in manifest['archives']:
         if installed_valid(spec):
             print(f"Verified installed {spec['task']}; download skipped", flush=True)
@@ -97,7 +97,9 @@ def main() -> None:
         archive = args.asset_dir / spec['name']
         if not archive.exists() or sha256(archive) != spec['sha256']:
             if args.offline:
-                raise SystemExit(f'Missing valid local asset: {archive}')
+                raise SystemExit(f'Missing valid Git LFS asset: {archive}. Run git lfs pull or use setup.ps1 -ModelAssets.')
+            if not base_url:
+                raise SystemExit(f'Missing valid Git LFS asset: {archive}. Run git lfs pull or give --release-url.')
             print(f'Downloading {spec["name"]} from {base_url}', flush=True)
             try:
                 fetch(f'{base_url}/{spec["name"]}', archive, spec['sha256'])

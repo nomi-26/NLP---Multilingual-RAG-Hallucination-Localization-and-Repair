@@ -106,7 +106,18 @@ function renderedDraft(run, view='original') {
     return html+citationButtons(chars.slice(cursor).join(''),run);
   }
   if (run.custom?.status !== 'completed') return citationButtons(run.draft,run);
-  let spans=run.custom.claims.flatMap((claim,index)=>(claim.spans||[]).map(s=>({...s,index,verdict:claim.verdict}))).sort((a,b)=>a.start-b.start);
+  if(run.custom.answerability?.verdict==='supported' && run.custom.claims.every(c=>c.verdict==='supported'))
+    return '<span class="span supported">'+citationButtons(run.draft,run)+'</span>';
+  if(run.custom.answerability?.verdict==='insufficient' && !run.custom.safe_answer && run.custom.claims.every(c=>!c.requires_repair))
+    return '<span class="span insufficient">'+citationButtons(run.draft,run)+'</span>';
+  let spans=run.custom.claims.flatMap((claim,index)=>(claim.spans||[]).map(s=>({...s,index,verdict:run.custom.answerability?.verdict==='not_established' && claim.requires_repair?'flagged':claim.verdict}))).sort((a,b)=>a.start-b.start);
+  if(run.custom.answerability?.verdict==='not_established' || run.custom.answerability?.verdict==='contradicted'){
+    run.custom.claims.forEach((claim,index)=>{
+      if(claim.requires_repair && !(claim.spans||[]).length)
+        spans.push({start:claim.start,end:claim.end,text:claim.text,index,verdict:'flagged'});
+    });
+    spans.sort((a,b)=>a.start-b.start);
+  }
   const choice=run.custom.safe_answer?.unsupported_choice;
   if(choice){
     const index=run.custom.claims.findIndex(c=>c.start<=choice.start && c.end>=choice.end);
@@ -124,6 +135,16 @@ function renderedDraft(run, view='original') {
   return html+citationButtons(characters.slice(offset).join(''),run);
 }
 
+const liveStages=['Retrieve source passages','Generate the original draft','Verify answer claims','Localize flagged spans if needed','Repair flagged claims if possible'];
+function stageList(completed,run=null){
+  const labels=[...liveStages];
+  if(run?.custom?.status==='completed' && !run.custom.claims.some(c=>c.requires_repair)){
+    labels[3]='Localization skipped: no flagged claims';
+    labels[4]='Repair skipped: no correction needed';
+  }
+  return '<ol class="live-stages">'+labels.map((label,index)=>'<li data-stage-state="'+(index<completed?'done':index===completed?'active':'pending')+'"><span aria-hidden="true">'+(index<completed?'✓':index===completed?'●':'○')+'</span> '+escapeHtml(label)+'</li>').join('')+'</ol>';
+}
+
 renderTurn = function(turn) {
   if (!turn.live) return demoRenderTurn(turn);
   const run = turn.run;
@@ -137,7 +158,8 @@ renderTurn = function(turn) {
     escapeHtml(turn.question) + '</div><div class="answer"><div class="answer-top"><h2>Document answer</h2>' +
     '<span class="demo">'+(run?.custom?.status==='completed'?'Custom model results':run?.review?.status==='completed'?'Experimental verifier + local recheck':'Processing')+'</span></div>'+tabs+'<div class="answer-content">' +
     (run?.draft ? '<div style="white-space:pre-wrap" lang="' + run.answer_language + '">' + answer + '</div>' :
-      '<div role="status">' + escapeHtml(text) + (turn.progress?'<progress aria-label="Answer processing" max="5" value="'+(turn.completedStages||0)+'" style="display:block;width:100%;margin-top:12px;accent-color:#7360ee"></progress><small>'+(turn.completedStages||0)+' / 5 stages completed. '+Math.floor((Date.now()-turn.started)/1000)+' seconds elapsed</small>':'')+'</div>') +
+      '<div role="status">' + escapeHtml(text) + (turn.progress?'<progress aria-label="Answer processing" max="5" value="'+(turn.completedStages||0)+'" style="display:block;width:100%;margin-top:12px;accent-color:#7360ee"></progress><small>'+(turn.completedStages||0)+' / 5 stages completed. '+Math.floor((Date.now()-turn.started)/1000)+' seconds elapsed</small>'+stageList(turn.completedStages||0):'')+'</div>') +
+    (run?.custom?.status==='completed'?'<details class="stage-summary"><summary>Five answer stages completed</summary>'+stageList(5,run)+'</details>':'')+
     (run?.draft && fixed ? '<p class="small">'+(run.review?'Rechecked with cited passages; verifier suggestions are experimental.':run.custom?.safe_answer?'The cited sources conflict, so no single value is asserted.':repaired+' correction(s) accepted.')+'</p>' : '') +
     (run?.invalid_citations?.length ? '<p class="notice">The draft contains unavailable source numbers: ' + run.invalid_citations.join(', ') + '.</p>' : '') +
     (run?.language_warning ? '<p class="notice">'+escapeHtml(run.language_warning)+'</p>' : '') +
@@ -157,14 +179,15 @@ renderEvidence = function() {
   const turn = currentTurn();
   if (!turn?.live) return demoRenderEvidence();
 
-  $('details').innerHTML =
+  const answerability=turn.run?.custom?.answerability;
+  $('details').innerHTML = answerability ? '<div class="source evidence-card '+escapeHtml(answerability.verdict)+'"><span class="verdict '+escapeHtml(answerability.verdict)+'">'+escapeHtml(answerability.label)+'</span><p class="small">'+escapeHtml(answerability.reason)+'</p></div>' : '';
+  $('details').innerHTML +=
     (turn.run?.passages || []).map(p => '<div class="source"><strong>[' + p.citation + '] ' + escapeHtml(p.name) +
       '</strong><p class="small">Page ' + p.page + ' · cosine ' + p.score.toFixed(3) + '</p><blockquote>' + escapeHtml(p.text) +
       '</blockquote><button class="text-btn" data-live-citation="' + p.citation + '" data-live-turn="' + turn.id + '">Open source page</button></div>').join('');
-  if (turn.run?.custom?.status==='completed') $('details').innerHTML += turn.run.custom.claims.map(c=>
-    '<div class="source evidence-card '+escapeHtml(c.verdict)+'"><span class="verdict '+escapeHtml(c.verdict)+'">'+escapeHtml(c.verdict)+'</span><p>'+escapeHtml(c.text)+'</p><p class="small">Correction: '+escapeHtml(c.repair?.status==='accepted'?'verified replacement':c.repair?.status==='not_needed'?'not needed':'no supported replacement')+'</p>'+
-    (c.repair?.text?'<p>'+escapeHtml(c.repair.text)+'</p>':'')+
-    (c.repair?.reason?'<p class="small">'+escapeHtml(c.repair.reason)+'</p>':'')+'</div>').join('');
+  if (turn.run?.custom?.status==='completed') $('details').innerHTML += '<p class="small" style="margin-top:.8rem">Claim checks</p>'+turn.run.custom.claims.map(c=>
+    '<div class="source evidence-card '+escapeHtml(c.verdict)+'"><span class="verdict '+escapeHtml(c.verdict)+'">'+escapeHtml(c.verdict)+'</span><p>'+escapeHtml(c.text)+'</p>'+
+    (c.repair?.status==='accepted' && c.repair.text?'<p class="small">Verified correction:</p><p>'+escapeHtml(c.repair.text)+'</p>':'')+'</div>').join('');
   if (turn.run?.custom?.safe_answer) $('details').innerHTML += '<div class="source evidence-card insufficient"><span class="verdict insufficient">Conflicting evidence</span><p>The original answer selected one value. The source lists both values without resolving the conflict.</p></div>'+
     '<div class="source evidence-card supported" data-turn="'+turn.id+'"><span class="verdict supported">Evidence-grounded response</span><p lang="'+escapeHtml(turn.run.answer_language)+'">'+citationButtons(turn.run.custom.safe_answer.text,turn.run)+'</p></div>';
   if (turn.run?.review?.verifier_claims) $('details').innerHTML += '<p class="small">Experimental verifier flags (not factual verdicts):</p>'+turn.run.review.verifier_claims.map(c=>

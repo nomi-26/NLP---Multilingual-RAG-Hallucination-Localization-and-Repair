@@ -20,10 +20,20 @@ if (-not (Test-Path -LiteralPath '.venv\Scripts\python.exe')) {
 
 $python = Join-Path $projectRoot '.venv\Scripts\python.exe'
 Invoke-Checked $python @('-m', 'pip', 'install', '-r', 'requirements.txt')
-
-$restoreArgs = @('scripts/restore_custom_models.py')
-if ($ModelAssets) { $restoreArgs += @('--asset-dir', $ModelAssets, '--offline') }
-Invoke-Checked $python $restoreArgs
+$assetDir = if ($ModelAssets) { $ModelAssets } else { Join-Path $projectRoot 'data\exports\model-release' }
+$archiveNames = @('claimcheck-verifier.zip', 'claimcheck-localizer.zip', 'claimcheck-repair.zip')
+$archivesPresent = @($archiveNames | Where-Object { -not (Test-Path -LiteralPath (Join-Path $assetDir $_)) }).Count -eq 0
+$tasks = @('verifier', 'localizer', 'repair')
+$customWeightsPresent = @($tasks | Where-Object {
+    -not (Test-Path -LiteralPath (Join-Path $projectRoot "data\models\custom\$_\model.safetensors"))
+}).Count -eq 0
+if ($archivesPresent -or $customWeightsPresent) {
+    Invoke-Checked $python @('scripts/restore_custom_models.py', '--offline', '--asset-dir', $assetDir)
+} elseif ($ModelAssets) {
+    throw "ModelAssets folder must contain all three claimcheck-*.zip files: $assetDir"
+} else {
+    Write-Warning 'Custom model archives are not in this code-only clone yet. The dashboard and indexing will run; custom questions need the model archives later.'
+}
 
 Invoke-Checked $python @('scripts/download_embedding_model.py')
 Invoke-Checked $python @('scripts/download_quantized_generator.py')

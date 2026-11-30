@@ -183,6 +183,12 @@ h1,h2,h3,p{margin:0}
 .supported{--tone:var(--green);--tone-bg:var(--green-bg)}
 .insufficient{--tone:var(--amber);--tone-bg:var(--amber-bg)}
 .flagged{--tone:var(--red);--tone-bg:var(--red-bg)}
+.not_established{--tone:var(--red);--tone-bg:var(--red-bg)}
+.live-stages{display:grid;gap:.25rem;margin:.75rem 0 0;padding-left:1.35rem;font-size:.79rem;color:var(--muted)}
+.live-stages li[data-stage-state=done]{color:var(--green)}
+.live-stages li[data-stage-state=active]{color:var(--indigo);font-weight:700}
+.stage-summary{margin-top:.75rem;font-size:.78rem;color:var(--muted)}
+.stage-summary summary{cursor:pointer}
 .notice{display:block;background:var(--amber-bg);color:var(--amber);padding:.65rem .8rem;border-radius:8px;font-size:.82rem;margin-top:.7rem}
 .composer{background:var(--surface);border-top:1px solid var(--line);padding:.8rem 1rem}
 .composer form{max-width:800px;margin:auto}
