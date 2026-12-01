@@ -4,29 +4,37 @@ Local document Q&A with BGE-M3 retrieval, persistent ChromaDB, SQLite,
 Qwen3-4B GGUF generation, and experimental XLM-R verifier/localizer plus mT5
 repair. Windows CPU application; no Docker, Node.js, paid API or GPU required.
 
-## Fresh clone and run on Windows
+## Clone and run on Windows
 
 Install Python 3.14 from [python.org](https://www.python.org/downloads/windows/),
-Git for Windows, and [Git LFS](https://git-lfs.com/) if needed. The tested Python
-version is 3.14.6. In PowerShell:
+Git for Windows, and [Git LFS](https://git-lfs.com/) once. The tested Python
+version is 3.14.6. Then open PowerShell in the folder where you want the new
+project and run:
 
 ```powershell
+git lfs install
 git clone https://github.com/nomi-26/NLP---Multilingual-RAG-Hallucination-Localization-and-Repair.git
 cd NLP---Multilingual-RAG-Hallucination-Localization-and-Repair
 powershell -ExecutionPolicy Bypass -File .\setup.ps1
 ```
 
-The clone includes 25 checked Git LFS parts for the three custom models. `setup.ps1`
-pulls the parts, verifies and reassembles each archive, restores the models,
-creates `.venv`, installs packages, downloads pinned
-BGE-M3 and Qwen GGUF weights plus the CPU runtime, and starts the app. First
-setup downloads several gigabytes. Open http://127.0.0.1:8000/.
+The three trained custom models are already on GitHub as 25 Git LFS parts.
+`setup.ps1` fetches any missing parts, verifies their hashes, restores the
+models, creates `.venv`, installs packages, downloads BGE-M3 and Qwen GGUF plus
+the CPU runtime, and starts the app. The first setup downloads several
+gigabytes and can take time on a slow connection. Open
+http://127.0.0.1:8000/. FastAPI serves both the backend and dashboard; there
+is no separate frontend command. No GPU or API key is required.
 
 For later starts, run:
 
 ```powershell
 .\.venv\Scripts\python.exe scripts/start_local_app.py
 ```
+
+To confirm the server is running, open http://127.0.0.1:8000/api/health. If
+the first Git LFS download was interrupted, rerun `setup.ps1` inside the clone;
+it safely checks the downloaded parts again.
 
 If you already have the three archives locally, put the
 `claimcheck-{verifier,localizer,repair}.zip` assets in one local folder and run:
@@ -85,7 +93,7 @@ are in `TRAINING_GUIDE.md`; reviewed source records are tracked under
 | `data/models/custom/` | No | Restored from the three checked archives |
 | BGE-M3, Qwen GGUF, `data/tools/` | No | Setup downloads pinned upstream files |
 | `data/raw/`, `data/prepared/`, other exports | No | Rebuild only when working on data or training |
-| `data/uploads/`, SQLite, Chroma | No | Created locally by the app |
+| `data/uploads/`, `data/claimcheck.sqlite3`, `data/chroma/` | No | Local uploaded documents, records, and index |
 
 Use `git clone` with Git LFS installed. If the model parts in a clone contain only
 LFS pointer files, run `git lfs pull` in the repository. Setup never enables
@@ -107,8 +115,27 @@ git push
 `git lfs ls-files` must list the model parts before pushing. The original ZIPs
 stay local and ignored. `.gitattributes` marks parts as LFS objects; smaller
 parts make an interrupted upload easier to retry. GitHub Free's LFS quota is
-limited, so check usage
-before repeated large clones.
+limited, so check usage before repeated large clones.
+
+## Before deleting this local project folder
+
+The app source, dashboard, review records, and all three trained custom models
+are on GitHub. You can delete this folder and later clone and run the app using
+the commands above. A fresh clone starts with an empty document workspace and
+redownloads Python packages, BGE-M3, Qwen GGUF, and the CPU runtime.
+
+Git does **not** contain this computer's uploaded PDFs/TXT, SQLite database,
+Chroma index, `.env`, raw/prepared training data, or other local exports. If you
+want to keep those, copy `data/uploads/`, `data/claimcheck.sqlite3`,
+`data/chroma/`, `.env`, and any needed `data/raw/`, `data/prepared/`, or other
+exports to a backup outside the project **before** deleting the folder. The
+custom model ZIPs and installed weights do not need a separate backup for
+running the app; `setup.ps1` restores them from GitHub.
+
+Release check on 2026-12-02: GitHub `main` contained all 25 LFS model parts; a
+clean clone and one LFS download matched the release manifest. All three
+archives passed local reassembly and restore checks. A full fresh install was
+not repeated because it would redownload the same several gigabytes.
 
 ## Development
 
