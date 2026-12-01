@@ -215,5 +215,10 @@ Earlier resumed-session verification: nine backend tests, five data/input tests,
 - Completed and tested: all three actual archives reassembled with matching
   hashes; three release tests passed; `setup.ps1` parsed; offline restore of
   the installed checkpoints succeeded. README and setup instructions updated.
-- GitHub status: the small-part commit still needs to be pushed and checked on
-  the remote. A fresh clone is not model-ready until that succeeds.
+- GitHub upload completed on 2026-12-02: `origin/main` was independently
+  verified at `39b392a4562e1ebde1c9c83eb4f28a3fdcce4481`, containing 25
+  LFS pointers. A clean shallow clone matched that commit, and a selected
+  27,166,786-byte model part downloaded from GitHub matched the manifest SHA-256.
+  The temporary clone was removed. A full 2.4 GB fresh clone and first-run
+  setup were not repeated because they would download the same large assets;
+  local reassembly and restore were tested above.
