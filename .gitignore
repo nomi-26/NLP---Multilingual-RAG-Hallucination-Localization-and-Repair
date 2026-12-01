@@ -7,6 +7,13 @@ __pycache__/
 !/data/review/reviewed.jsonl
 !/data/review/review_sheet.csv
 !/data/review/source_splits.json
+!/data/exports/
+/data/exports/*
+!/data/exports/model-release/
+/data/exports/model-release/*
+!/data/exports/model-release/parts/
+/data/exports/model-release/parts/*
+!/data/exports/model-release/parts/*.part
 logs/
 *.pyc
 .env

@@ -1,6 +1,7 @@
 {
-  "format": 1,
-  "distribution": "git-lfs",
+  "format": 2,
+  "distribution": "git-lfs-parts",
+  "part_bytes": 104857600,
   "archives": [
     {
       "task": "verifier",
@@ -37,6 +38,48 @@
           "path": "custom/verifier/training_manifest.json",
           "bytes": 1163,
           "sha256": "15247525d5243622f073eac4c15e8a96419a82b4a844773180444a39fb92ee51"
+        }
+      ],
+      "parts": [
+        {
+          "name": "claimcheck-verifier.zip.000.part",
+          "bytes": 104857600,
+          "sha256": "3a47c344a405782fdc08aa3ed82633636ba34e1a5cd130f79f5b2df55851933c"
+        },
+        {
+          "name": "claimcheck-verifier.zip.001.part",
+          "bytes": 104857600,
+          "sha256": "98f47b9586681e177da3d1e7701348c250d9e612dc87c2f2b83d6f97874e4364"
+        },
+        {
+          "name": "claimcheck-verifier.zip.002.part",
+          "bytes": 104857600,
+          "sha256": "abd57e45b7cb078dd499a0d58daa9fadf930de0724e51251a8a5d662170bb5d5"
+        },
+        {
+          "name": "claimcheck-verifier.zip.003.part",
+          "bytes": 104857600,
+          "sha256": "30cd07e7c07edb3e01a1e242dea1ee3eb5e14585c6d9c42255aee71eb834f4bb"
+        },
+        {
+          "name": "claimcheck-verifier.zip.004.part",
+          "bytes": 104857600,
+          "sha256": "d1c6f9ce794128cb99399c96eba365f4316871efe38452e115c002b7612d8fbc"
+        },
+        {
+          "name": "claimcheck-verifier.zip.005.part",
+          "bytes": 104857600,
+          "sha256": "d38de61c2e80323e9970f6f7ec4ed1d33ed1f4cf430b8219a28de9b1d90845fb"
+        },
+        {
+          "name": "claimcheck-verifier.zip.006.part",
+          "bytes": 104857600,
+          "sha256": "192806ed0a07cbd32f49be3e26849376a0665b404cb3acac07db659e7d372fd8"
+        },
+        {
+          "name": "claimcheck-verifier.zip.007.part",
+          "bytes": 27166786,
+          "sha256": "4f46c4a725dcc7d31b4f0517f66d1961b06514dda1397ad9d448bb24d777b9c3"
         }
       ]
     },
@@ -75,6 +118,48 @@
           "path": "custom/localizer/training_manifest.json",
           "bytes": 1171,
           "sha256": "f766e4da080c177a127cf06fa5464b949cad3584a3213ca8df0d41b20b5950dd"
+        }
+      ],
+      "parts": [
+        {
+          "name": "claimcheck-localizer.zip.000.part",
+          "bytes": 104857600,
+          "sha256": "c5aec746adc8716b18eafced5bb76fe1b0c7378fcc871d336b6236b1f2616fac"
+        },
+        {
+          "name": "claimcheck-localizer.zip.001.part",
+          "bytes": 104857600,
+          "sha256": "a97db059bd4808e85469d9aceeaac8913269b4d3eb577671fb3fdede0948fef7"
+        },
+        {
+          "name": "claimcheck-localizer.zip.002.part",
+          "bytes": 104857600,
+          "sha256": "f41b0651119676c8106ccd270ef5ff64292b552ff5f9f601f1d9af1d6c7f8d0b"
+        },
+        {
+          "name": "claimcheck-localizer.zip.003.part",
+          "bytes": 104857600,
+          "sha256": "84a8913c7f4571f4b38eeff7c2240da1e90e9c354c1b7e17337e00a11c4e41aa"
+        },
+        {
+          "name": "claimcheck-localizer.zip.004.part",
+          "bytes": 104857600,
+          "sha256": "4853bd5f5fce291c5c6e619eeab1a96dd2b5b7fac071d1adcc6293082bc6d2b5"
+        },
+        {
+          "name": "claimcheck-localizer.zip.005.part",
+          "bytes": 104857600,
+          "sha256": "dce91c395f568ced5632266139c637f2f4c3f1dd842ff050a115b60f035c821c"
+        },
+        {
+          "name": "claimcheck-localizer.zip.006.part",
+          "bytes": 104857600,
+          "sha256": "e85fb39d8d0a5498458b51aa15c41df5a2a6ba51d6379d30b9d4d572f6e82547"
+        },
+        {
+          "name": "claimcheck-localizer.zip.007.part",
+          "bytes": 36279726,
+          "sha256": "1667c3a871650342ca761660c09b9a8d8a805dd1fb06be69bc4a8a26abc2f578"
         }
       ]
     },
@@ -118,6 +203,53 @@
           "path": "custom/repair/training_manifest.json",
           "bytes": 1081,
           "sha256": "8158da2453861da0df3a25eb72f332240c6963eb93690e73a6022ab9aaec30f9"
+        }
+      ],
+      "parts": [
+        {
+          "name": "claimcheck-repair.zip.000.part",
+          "bytes": 104857600,
+          "sha256": "d4f7b628d3dc18952aef39d6ded5b03f99629dd1d12966f0f04fb04d2381a8ba"
+        },
+        {
+          "name": "claimcheck-repair.zip.001.part",
+          "bytes": 104857600,
+          "sha256": "4f688df5a926bda4492b6cb7b8391621a9274ffcf4344cc69a6941874bd7af06"
+        },
+        {
+          "name": "claimcheck-repair.zip.002.part",
+          "bytes": 104857600,
+          "sha256": "5510989da04355e9da36dc89cc8b95d38957c7b41f9199411bdf3249e3bc7a53"
+        },
+        {
+          "name": "claimcheck-repair.zip.003.part",
+          "bytes": 104857600,
+          "sha256": "61291b54e584a192baf1b239b0e39fe5820ee58562db9396fffddb8a30145ff5"
+        },
+        {
+          "name": "claimcheck-repair.zip.004.part",
+          "bytes": 104857600,
+          "sha256": "67ebea5884bde75ab4d23c37b278d760f22fb632ea0e000b60cc71ada932415b"
+        },
+        {
+          "name": "claimcheck-repair.zip.005.part",
+          "bytes": 104857600,
+          "sha256": "9ee7d1d66305f0cc9466265a22365e42f2a3f72238db70cf116b69c84d72caaf"
+        },
+        {
+          "name": "claimcheck-repair.zip.006.part",
+          "bytes": 104857600,
+          "sha256": "62df8b09844ce21af192b118faedca020270f1a2c8c070406799083ef8d4555d"
+        },
+        {
+          "name": "claimcheck-repair.zip.007.part",
+          "bytes": 104857600,
+          "sha256": "9e1e9ccec7372e9bb12666450bfbd71c76df0fe102ecd2e413320572ff590a0a"
+        },
+        {
+          "name": "claimcheck-repair.zip.008.part",
+          "bytes": 37581540,
+          "sha256": "7aa5ff790dd3e5247551396a4cdb307b995ed2e517dc7d7087a7e96df9ae3a80"
         }
       ]
     }

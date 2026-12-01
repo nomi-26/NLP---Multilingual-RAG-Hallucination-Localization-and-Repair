@@ -1,4 +1,4 @@
-"""Verify and restore custom models from local assets or a GitHub Release."""
+"""Verify and restore custom models from local ZIPs or checked Git LFS parts."""
 from __future__ import annotations
 
 import argparse
@@ -57,6 +57,37 @@ def installed_valid(spec: dict) -> bool:
                for item in spec['files'])
 
 
+def assemble_archive(spec: dict, asset_dir: Path) -> Path:
+    """Reassemble a ZIP from small LFS parts, checking every part and the ZIP."""
+    parts = spec.get('parts') or []
+    if not parts:
+        raise FileNotFoundError(f'No LFS parts listed for {spec["name"]}')
+    archive = asset_dir / spec['name']
+    temporary = archive.with_suffix('.zip.assembling')
+    digest = hashlib.sha256()
+    total = 0
+    try:
+        with temporary.open('wb') as output:
+            for part in parts:
+                name = part['name']
+                if Path(name).name != name or name in ('.', '..'):
+                    raise ValueError(f'Unsafe LFS part name: {name}')
+                path = asset_dir / 'parts' / name
+                if not path.is_file() or path.stat().st_size != part['bytes'] or sha256(path) != part['sha256']:
+                    raise ValueError(f'Missing or corrupt LFS part: {path}. Run git lfs pull and retry.')
+                with path.open('rb') as source:
+                    for block in iter(lambda: source.read(8 * 1024 * 1024), b''):
+                        output.write(block)
+                        digest.update(block)
+                        total += len(block)
+        if total != spec['bytes'] or digest.hexdigest() != spec['sha256']:
+            raise ValueError(f'Assembled ZIP does not match manifest: {archive}')
+        temporary.replace(archive)
+    finally:
+        temporary.unlink(missing_ok=True)
+    return archive
+
+
 def restore_one(spec: dict, archive: Path) -> None:
     if sha256(archive) != spec['sha256']:
         raise ValueError(f'Archive SHA-256 mismatch: {archive}')
@@ -95,19 +126,26 @@ def main() -> None:
             print(f"Verified installed {spec['task']}; download skipped", flush=True)
             continue
         archive = args.asset_dir / spec['name']
+        assembled = False
         if not archive.exists() or sha256(archive) != spec['sha256']:
-            if args.offline:
-                raise SystemExit(f'Missing valid Git LFS asset: {archive}. Run git lfs pull or use setup.ps1 -ModelAssets.')
-            if not base_url:
-                raise SystemExit(f'Missing valid Git LFS asset: {archive}. Run git lfs pull or give --release-url.')
-            print(f'Downloading {spec["name"]} from {base_url}', flush=True)
-            try:
-                fetch(f'{base_url}/{spec["name"]}', archive, spec['sha256'])
-            except requests.RequestException as exc:
-                raise SystemExit(
-                    f'Could not download {spec["name"]}. The models-v1 GitHub Release '
-                    f'must contain all three generated ZIP assets. Detail: {exc}') from exc
-        restore_one(spec, archive)
+            if spec.get('parts') and args.asset_dir.resolve() == (ROOT / 'data/exports/model-release').resolve():
+                archive = assemble_archive(spec, args.asset_dir)
+                assembled = True
+            elif args.offline:
+                raise SystemExit(f'Missing valid model ZIP: {archive}. Run git lfs pull or use setup.ps1 -ModelAssets.')
+            elif base_url:
+                print(f'Downloading {spec["name"]} from {base_url}', flush=True)
+                try:
+                    fetch(f'{base_url}/{spec["name"]}', archive, spec['sha256'])
+                except requests.RequestException as exc:
+                    raise SystemExit(f'Could not download {spec["name"]}: {exc}') from exc
+            else:
+                raise SystemExit(f'Missing valid model ZIP: {archive}. Run git lfs pull or give --release-url.')
+        try:
+            restore_one(spec, archive)
+        finally:
+            if assembled:
+                archive.unlink(missing_ok=True)
     print('Custom model files verified and ready.')
 
 

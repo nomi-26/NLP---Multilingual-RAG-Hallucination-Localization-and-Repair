@@ -203,3 +203,17 @@ Earlier resumed-session verification: nine backend tests, five data/input tests,
   unreferenced cache objects (5.9 GB); the local ZIP backups and installed
   models remain. The code-only commit is one ahead of `origin/main` and has
   not been pushed. Next command: `git push -u origin main` when DNS works.
+
+## 2026-12-01 model distribution through Git LFS
+- The initial push of three 761-876 MB LFS ZIPs ended without updating GitHub.
+  The original push and retry monitor are no longer running; its old status
+  line was stale. The original ZIPs remain local and ignored.
+- Split the archives into 25 Git LFS parts of at most 100 MiB. Manifest format 2
+  records each part's size and SHA-256, plus the original ZIP and model-file
+  hashes. A future clone pulls parts, verifies and reassembles each ZIP,
+  restores the models, then deletes the temporary ZIPs.
+- Completed and tested: all three actual archives reassembled with matching
+  hashes; three release tests passed; `setup.ps1` parsed; offline restore of
+  the installed checkpoints succeeded. README and setup instructions updated.
+- GitHub status: the small-part commit still needs to be pushed and checked on
+  the remote. A fresh clone is not model-ready until that succeeds.

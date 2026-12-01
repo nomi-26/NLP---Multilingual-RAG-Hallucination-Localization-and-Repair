@@ -6,8 +6,9 @@ repair. Windows CPU application; no Docker, Node.js, paid API or GPU required.
 
 ## Fresh clone and run on Windows
 
-Install Python 3.14 from [python.org](https://www.python.org/downloads/windows/)
-and Git for Windows if needed. The tested Python version is 3.14.6. In PowerShell:
+Install Python 3.14 from [python.org](https://www.python.org/downloads/windows/),
+Git for Windows, and [Git LFS](https://git-lfs.com/) if needed. The tested Python
+version is 3.14.6. In PowerShell:
 
 ```powershell
 git clone https://github.com/nomi-26/NLP---Multilingual-RAG-Hallucination-Localization-and-Repair.git
@@ -15,12 +16,11 @@ cd NLP---Multilingual-RAG-Hallucination-Localization-and-Repair
 powershell -ExecutionPolicy Bypass -File .\setup.ps1
 ```
 
-The current GitHub clone is **code-only**. The custom checkpoints are kept
-locally while their Git LFS upload is deferred. `setup.ps1` creates `.venv`,
-installs packages, downloads pinned BGE-M3 and Qwen GGUF weights plus the CPU
-runtime, and starts the dashboard. Uploading/indexing documents works. Questions
-requiring the custom pipeline remain unavailable until the three model archives
-are restored. Open http://127.0.0.1:8000/.
+The clone includes 25 checked Git LFS parts for the three custom models. `setup.ps1`
+pulls the parts, verifies and reassembles each archive, restores the models,
+creates `.venv`, installs packages, downloads pinned
+BGE-M3 and Qwen GGUF weights plus the CPU runtime, and starts the app. First
+setup downloads several gigabytes. Open http://127.0.0.1:8000/.
 
 For later starts, run:
 
@@ -28,7 +28,7 @@ For later starts, run:
 .\.venv\Scripts\python.exe scripts/start_local_app.py
 ```
 
-To enable the custom pipeline, put the three
+If you already have the three archives locally, put the
 `claimcheck-{verifier,localizer,repair}.zip` assets in one local folder and run:
 
 ```powershell
@@ -81,32 +81,34 @@ are in `TRAINING_GUIDE.md`; reviewed source records are tracked under
 | Folder | In Git? | How it is used |
 | --- | --- | --- |
 | `data/review/` source records | Ordinary Git | Training and reproducibility; not needed for serving |
-| `data/exports/model-release/` three ZIPs | No, deferred | Keep local backup; pass their folder to `setup.ps1 -ModelAssets` |
-| `data/models/custom/` | No | Created from the three LFS ZIPs |
+| `data/exports/model-release/parts/` 25 parts | Git LFS | Setup verifies and reassembles the three model archives |
+| `data/models/custom/` | No | Restored from the three checked archives |
 | BGE-M3, Qwen GGUF, `data/tools/` | No | Setup downloads pinned upstream files |
 | `data/raw/`, `data/prepared/`, other exports | No | Rebuild only when working on data or training |
 | `data/uploads/`, SQLite, Chroma | No | Created locally by the app |
 
-Setup never enables billing or switches to a paid provider. Keep the three
-local ZIPs somewhere safe until a later Git LFS upload or other backup exists.
+Use `git clone` with Git LFS installed. If the model parts in a clone contain only
+LFS pointer files, run `git lfs pull` in the repository. Setup never enables
+billing or switches to a paid provider.
 
-## Add the model archives through Git LFS later
+## Updating the model archives
 
-The model archives are built from the installed checkpoints:
+The model archives and their 100 MiB LFS parts are built from the installed checkpoints:
 
 ```powershell
 .\.venv\Scripts\python.exe scripts/package_model_release.py
 git lfs install
-git add -f data/exports/model-release/
+git add model-release.json data/exports/model-release/parts/
 git lfs ls-files
 git commit -m "Include custom model archives through Git LFS"
 git push
 ```
 
-`git lfs ls-files` must list all three ZIPs before pushing. `.gitattributes`
-already marks them as LFS objects. The `-f` is needed because the code-only
-repository ignores them until you choose to upload. GitHub Free's LFS quota
-is limited, so check usage before repeated large clones.
+`git lfs ls-files` must list the model parts before pushing. The original ZIPs
+stay local and ignored. `.gitattributes` marks parts as LFS objects; smaller
+parts make an interrupted upload easier to retry. GitHub Free's LFS quota is
+limited, so check usage
+before repeated large clones.
 
 ## Development
 
