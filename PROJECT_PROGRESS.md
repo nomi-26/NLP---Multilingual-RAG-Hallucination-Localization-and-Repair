@@ -222,3 +222,12 @@ Earlier resumed-session verification: nine backend tests, five data/input tests,
   The temporary clone was removed. A full 2.4 GB fresh clone and first-run
   setup were not repeated because they would download the same large assets;
   local reassembly and restore were tested above.
+
+## 2026-12-03 project explainer
+- Completed: added `explainer.md` covering current upload/chunk/retrieval flow,
+  model and dataset roles, verifier/localizer/repair decisions, UI behavior,
+  storage, and code-level tours of `rag.py`, `embeddings.py`, `custom_engine.py`.
+- Tested: documentation links and code fences checked; live checkpoint status
+  reports all three models ready with independent final evaluation still missing.
+- Blocked: none for documentation. Final independent model evaluation remains
+  outstanding and is described as a limitation in the explainer.
